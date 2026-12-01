@@ -3,909 +3,1539 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PhD Robotics Student CV</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Mario Alberto Valdes Saucedo · Robotics &amp; AI</title>
+    <meta name="description" content="Mario Alberto Valdes Saucedo, PhD student in Robotics & AI at Luleå University of Technology. Research on semantic scene understanding, 3D scene graphs, and contextual reasoning for field robots.">
+    <meta name="author" content="Mario Alberto Valdes Saucedo">
+    <meta name="theme-color" content="#2A7B9B">
+
+    <!-- Open Graph (link previews on LinkedIn, Slack, etc.) -->
+    <meta property="og:type" content="profile">
+    <meta property="og:title" content="Mario Alberto Valdes Saucedo · Robotics & AI">
+    <meta property="og:description" content="PhD student at Luleå University of Technology working on semantic scene understanding and 3D scene graphs for robots.">
+    <meta property="og:image" content="https://mario-saucedo.github.io/images/portrait.jpg">
+    <meta property="og:url" content="https://mario-saucedo.github.io/">
+
+    <!-- Robot glyph: Font Awesome Free 6.4.0 (CC BY 4.0) -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232A7B9B'/%3E%3Cstop offset='1' stop-color='%2357C785'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Cpath fill='white' transform='translate(10 14.4) scale(0.06875)' d='M320 0c17.7 0 32 14.3 32 32V96H472c39.8 0 72 32.2 72 72V440c0 39.8-32.2 72-72 72H168c-39.8 0-72-32.2-72-72V168c0-39.8 32.2-72 72-72H288V32c0-17.7 14.3-32 32-32zM208 384c-8.8 0-16 7.2-16 16s7.2 16 16 16h32c8.8 0 16-7.2 16-16s-7.2-16-16-16H208zm96 0c-8.8 0-16 7.2-16 16s7.2 16 16 16h32c8.8 0 16-7.2 16-16s-7.2-16-16-16H304zm96 0c-8.8 0-16 7.2-16 16s7.2 16 16 16h32c8.8 0 16-7.2 16-16s-7.2-16-16-16H400zM264 256a40 40 0 1 0 -80 0 40 40 0 1 0 80 0zm152 40a40 40 0 1 0 0-80 40 40 0 1 0 0 80zM48 224H64V416H48c-26.5 0-48-21.5-48-48V272c0-26.5 21.5-48 48-48zm544 0c26.5 0 48 21.5 48 48v96c0 26.5-21.5 48-48 48H576V224h16z'/%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Cormorant+Garamond:wght@500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1.9.4/css/academicons.min.css">
+
+    <!-- Apply the saved theme before first paint so the page doesn't flash -->
+    <script>
+        try {
+            const saved = localStorage.getItem('theme');
+            if (saved) document.documentElement.dataset.theme = saved;
+        } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Mario Alberto Valdes Saucedo",
+        "jobTitle": "PhD Student in Robotics & AI",
+        "affiliation": { "@type": "CollegeOrUniversity", "name": "Luleå University of Technology" },
+        "address": { "@type": "PostalAddress", "addressLocality": "Luleå", "addressCountry": "SE" },
+        "email": "mailto:Mario.A_Saucedo@hotmail.com",
+        "url": "https://mario-saucedo.github.io/",
+        "sameAs": [
+            "https://www.linkedin.com/in/mario-alberto-valdes-saucedo-2aa9a0153",
+            "https://github.com/Mario-Saucedo",
+            "https://scholar.google.com/citations?user=spsQuzkAAAAJ"
+        ]
+    }
+    </script>
+
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
-        
+        /* ---------- Design tokens ---------- */
+        :root {
+            --brand: #2A7B9B;
+            --brand-2: #57C785;
+            --gradient: linear-gradient(135deg, var(--brand) 0%, var(--brand-2) 100%);
+
+            --bg: #f3f6f7;
+            --surface: #ffffff;
+            --surface-2: #edf3f4;
+            --text: #13212a;
+            --muted: #51616b;
+            --border: #dbe4e7;
+            --accent-text: #1f6a86;
+            --chip-bg: #e6eff4;
+            --chip-text: #1d5670;
+            --nav-bg: rgba(255, 255, 255, 0.82);
+            --texture-opacity: 0.22;
+            --shadow: 0 1px 2px rgba(16, 24, 40, 0.05), 0 6px 20px rgba(16, 24, 40, 0.06);
+            --shadow-hover: 0 2px 4px rgba(16, 24, 40, 0.06), 0 14px 32px rgba(16, 24, 40, 0.12);
+
+            --radius: 14px;
+            --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            --font-display: 'Space Grotesk', var(--font);
+            color-scheme: light;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme="light"]) {
+                --bg: #0d1418;
+                --surface: #141e24;
+                --surface-2: #1a272e;
+                --text: #e5edf0;
+                --muted: #9aaeb7;
+                --border: #24343c;
+                --accent-text: #6cc8dc;
+                --chip-bg: #1b2c36;
+                --chip-text: #a6cfe0;
+                --nav-bg: rgba(13, 20, 24, 0.82);
+                --texture-opacity: 0.18;
+                --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 20px rgba(0, 0, 0, 0.25);
+                --shadow-hover: 0 2px 4px rgba(0, 0, 0, 0.35), 0 14px 32px rgba(0, 0, 0, 0.4);
+                color-scheme: dark;
+            }
+        }
+
+        :root[data-theme="dark"] {
+            --bg: #0d1418;
+            --surface: #141e24;
+            --surface-2: #1a272e;
+            --text: #e5edf0;
+            --muted: #9aaeb7;
+            --border: #24343c;
+            --accent-text: #6cc8dc;
+            --chip-bg: #1b2c36;
+            --chip-text: #a6cfe0;
+            --nav-bg: rgba(13, 20, 24, 0.82);
+            --texture-opacity: 0.18;
+            --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 20px rgba(0, 0, 0, 0.25);
+            --shadow-hover: 0 2px 4px rgba(0, 0, 0, 0.35), 0 14px 32px rgba(0, 0, 0, 0.4);
+            color-scheme: dark;
+        }
+
+        /* ---------- Base ---------- */
+        *, *::before, *::after { box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { transition: none !important; animation: none !important; }
+        }
+
         body {
-            font-family: 'Roboto', sans-serif;
-            color: #1e293b;
-            transition: background-color 0.3s, color 0.3s;
-            background-image: url('images/background.jpg');
-            background-size: cover;
-            background-attachment: fixed;
-            background-position: center;
-            background-repeat: no-repeat;
-        }
-        
-        body.dark-mode {
-            background-image: url('images/background.jpg');
-            color: #f8fafc;
-        }
-        
-        .gradient-bg {
-            background: linear-gradient(135deg, #2A7B9B 0%, #57C785 100%);
-        }
-        
-        .skill-bar {
-            height: 8px;
-            border-radius: 4px;
-            background-color: #e2e8f0;
-        }
-        
-        .skill-progress {
-            height: 100%;
-            border-radius: 4px;
-            background: linear-gradient(90deg, #2A7B9B 0%, #57C785 100%);
-        }
-        
-        .project-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-        }
-        
-        .timeline-item:not(:last-child)::after {
-            content: '';
-            position: absolute;
-            left: 24px;
-            top: 32px;
-            height: calc(100% - 32px);
-            width: 2px;
-            background-color: #e2e8f0;
-        }
-        
-        /* Dark Mode Styles */
-        .dark-mode {
-            background-color: rgba(30, 41, 59, 0.85);
-            color: #f8fafc;
-        }
-        
-        .dark-mode .text-gray-700,
-        .dark-mode .text-gray-600,
-        .dark-mode .text-gray-500,
-        .dark-mode .text-gray-800,
-        .dark-mode .section-title {
-            color: #e2e8f0 !important;
-        }
-        
-        .dark-mode .skill-bar {
-            background-color: #475569;
-        }
-        
-        .dark-mode .card {
-            background-color: rgba(51, 65, 85, 1);
-            border-color: #475569;
-        }
-        
-        .dark-mode .project-card {
-            background-color: rgba(51, 65, 85, 1);
-            border-color: #475569;
-        }
-        
-        .dark-mode .border-gray-100 {
-            border-color: #475569;
-        }
-        
-        .dark-mode .bg-white {
-            background-color: rgba(51, 65, 85, 1);
-        }
-        
-        .dark-mode .bg-gray-100 {
-            background-color: rgba(30, 41, 59, 1);
-        }
-        
-        .dark-mode .text-teal-600 {
-            color: #5eead4 !important;
-        }
-        
-        .dark-mode .text-teal-500 {
-            color: #2dd4bf !important;
-        }
-        
-        .dark-mode .bg-green-300 {
-            background-color: #134e4a;
-        }
-        
-        .dark-mode .hover\:bg-gray-100:hover {
-            background-color: #475569 !important;
+            margin: 0;
+            font-family: var(--font);
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--text);
+            background: var(--bg);
+            -webkit-font-smoothing: antialiased;
         }
 
-        /* Video container styles */
-        .video-container {
-            position: relative;
-            width: 100%;
-            /* height now scales automatically from width */
-            aspect-ratio: 16 / 9;   /* ➜ height = width × (9/16) */
-            overflow: hidden;
-        }
-        
-        .video-container iframe {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
+        /* Faint photo of a mine wall behind the cards (a nod to the mining research).
+           It stays put while the page scrolls and fades out towards the centre of the screen. */
+        body::before {
+            content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+            background: url('images/rock-wall.webp') center / cover no-repeat;
+            opacity: var(--texture-opacity);
+            -webkit-mask-image: radial-gradient(ellipse at center, transparent 30%, rgba(0, 0, 0, 0.5) 65%, #000 100%);
+            mask-image: radial-gradient(ellipse at center, transparent 30%, rgba(0, 0, 0, 0.5) 65%, #000 100%);
         }
 
-        /* Logo container styles */
-        .logo-container {
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            background-color: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 8px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        h1, h2, h3 { font-family: var(--font-display); line-height: 1.2; margin: 0; }
+        p { margin: 0; }
+        a { color: var(--accent-text); }
+        img { max-width: 100%; display: block; }
+        button { font: inherit; color: inherit; }
+        [hidden] { display: none !important; }
+
+        :focus-visible { outline: 3px solid var(--brand-2); outline-offset: 2px; border-radius: 6px; }
+
+        .container { max-width: 1120px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+        @media (max-width: 600px) { .container { padding-left: 16px; padding-right: 16px; } }
+
+        .skip-link {
+            position: absolute; left: 16px; top: -48px; z-index: 100;
+            background: var(--surface); color: var(--text); padding: 8px 14px; border-radius: 8px;
+        }
+        .skip-link:focus { top: 12px; }
+
+        /* ---------- Top navigation ---------- */
+        .nav {
+            position: sticky; top: 0; z-index: 50;
+            background: var(--nav-bg);
+            backdrop-filter: saturate(160%) blur(12px);
+            -webkit-backdrop-filter: saturate(160%) blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+        .nav-inner { display: flex; align-items: center; gap: 16px; height: 60px; }
+        .nav-brand {
+            font-family: var(--font-display); font-weight: 700; font-size: 1.05rem;
+            color: var(--text); text-decoration: none; white-space: nowrap;
+        }
+        .nav-links {
+            display: flex; gap: 4px; margin: 0 0 0 auto; padding: 0; list-style: none;
+            overflow-x: auto; scrollbar-width: none;
+        }
+        .nav-links::-webkit-scrollbar { display: none; }
+        .nav-links a {
+            display: block; padding: 6px 12px; border-radius: 999px;
+            color: var(--muted); text-decoration: none; font-size: 0.92rem; font-weight: 500; white-space: nowrap;
+            transition: color 0.2s, background-color 0.2s;
+        }
+        .nav-links a:hover { color: var(--text); background: var(--surface-2); }
+        .nav-links a.active { color: var(--accent-text); background: var(--chip-bg); }
+
+        .theme-toggle {
+            flex: none; width: 38px; height: 38px; border-radius: 50%;
+            border: 1px solid var(--border); background: var(--surface); cursor: pointer;
+            display: grid; place-items: center; color: var(--text);
+            transition: background-color 0.2s;
+        }
+        .theme-toggle:hover { background: var(--surface-2); }
+
+        @media (max-width: 720px) {
+            .nav-brand { display: none; }
+            .nav-links { margin-left: 0; flex: 1; }
         }
 
-        /* .project-container {
-            width: 100px;
-            height: 48px;
-            border-radius: 4px;
-            background-color: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 8px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        /* ---------- Hero: night sky, serif intro on the left, the 3D world on the right ---------- */
+        .hero {
+            position: relative; isolation: isolate; overflow: hidden; color: #eef2f8;
+            background:
+                linear-gradient(to top left, rgba(5, 24, 34, 0.97) 0%, rgba(42, 123, 155, 0.88) 55%, rgba(87, 199, 133, 0.82) 100%),
+                url('images/background.webp') center / cover no-repeat;
+            margin-top: -60px;                       /* run under the transparent nav */
+            padding: 84px 0 40px;
+            min-height: 100vh;
+            min-height: 100svh;                      /* full screen on load */
+            display: flex; align-items: center;
+        }
+        .hero-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 24px; align-items: center; width: 100%; }
+        .hero-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; position: relative; z-index: 1; }
+        .portrait {
+            flex: none; width: 112px; height: 112px; border-radius: 50%; overflow: hidden;
+            border: 2px solid rgba(255, 255, 255, 0.75); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+        }
+        .portrait img { width: 100%; height: 100%; object-fit: cover; }
+        .hero-name {
+            font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; letter-spacing: -0.01em;
+            font-size: clamp(2.5rem, 4.1vw, 3.7rem); line-height: 1.02; color: #fff; text-wrap: balance;
+        }
+        .hero-id { display: flex; align-items: center; gap: 22px; }
+        .hero-id .hero-role { margin-top: 10px; }
+        .hero-role { font-size: 0.78rem; letter-spacing: 0.24em; text-transform: uppercase; color: rgba(238, 242, 248, 0.8); margin: -4px 0 0; }
+        .hero-lede {
+            font-family: 'Newsreader', Georgia, serif; font-size: clamp(1.04rem, 1.3vw, 1.16rem); line-height: 1.55;
+            color: rgba(255, 255, 255, 0.92); max-width: 34em; margin: 0;
+        }
+        .hero-facts { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 6px 0 0; padding: 0; list-style: none; font-size: 0.92rem; color: rgba(255, 255, 255, 0.88); }
+        .hero-facts i { width: 16px; margin-right: 8px; opacity: 0.8; }
+        .hero-facts a { color: inherit; text-decoration: none; }
+        .hero-facts a:hover { color: #fff; text-decoration: underline; }
+        .socials { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+        .social {
+            display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px;
+            border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.7);
+            color: #eef2f8; text-decoration: none; font-weight: 500; font-size: 0.92rem;
+            transition: background-color 0.2s, color 0.2s;
+        }
+        .social:hover { background: #fff; color: var(--brand); }
+        .social i { font-size: 1rem; }
+
+        /* The 3D world (three.js, assets in hero3d/): no frame. On wide screens it fills the whole hero
+           behind the text (hero3d.js centres the block right of the text, so zooming in spreads under it) */
+        .container.wide { max-width: 1440px; }
+        .world-stage { position: relative; height: clamp(440px, calc(100svh - 130px), 920px); }
+        @media (min-width: 961px) {
+            .world { position: absolute; inset: 60px 0 0 0; }
+            .world-stage { height: 100%; }
+            .hero-copy { pointer-events: none; text-shadow: 0 1px 14px rgba(6, 18, 28, 0.55); }
+            .hero-copy > * { pointer-events: auto; }
+        }
+        .world-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 0.8s; cursor: grab; }
+        .world-stage canvas:active { cursor: grabbing; }
+        .world[data-state="ready"] canvas { opacity: 1; }
+        /* still image only when WebGL is unavailable (showing it during load read as a zoom-out) */
+        .world-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: none; }
+        .world[data-state="error"] .world-poster { display: block; }
+        .world-hint { position: absolute; right: 28px; bottom: 6%; font-size: 0.76rem; letter-spacing: 0.04em; color: rgba(238, 242, 248, 0.55); pointer-events: none; }
+        .world[data-state="error"] .world-hint { display: none; }
+        .world-noscript { position: absolute; left: 16px; bottom: 16px; font-size: 0.82rem; opacity: 0.8; }
+
+        /* Nav floats over the night sky until the hero is scrolled past */
+        .nav.on-hero { background: transparent; border-bottom-color: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+        .nav.on-hero .nav-brand { color: #fff; }
+        .nav.on-hero .nav-links a { color: rgba(238, 242, 248, 0.8); letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.78rem; }
+        .nav.on-hero .nav-links a:hover, .nav.on-hero .nav-links a.active { color: #fff; background: rgba(255, 255, 255, 0.1); }
+        .nav.on-hero .theme-toggle { color: #fff; background: transparent; border-color: rgba(255, 255, 255, 0.3); }
+
+        @media (max-width: 960px) {
+            .hero { padding: 96px 0 24px; }
+            .hero-grid { grid-template-columns: 1fr; gap: 0; }
+            .world { margin-left: -24px; margin-right: -24px; }
+            .world-stage { height: clamp(380px, 80vw, 560px); }
+        }
+        @media (max-width: 600px) {
+            .world { margin-left: -16px; margin-right: -16px; }
+            .world-hint { display: none; }
+            .hero-id { gap: 14px; }
+            .hero-id .portrait { width: 76px; height: 76px; }
+            .hero-name { font-size: 2.2rem; }
         }
 
-        .project-container img {
-            max-height: 100%;
-            object-fit: contain;
-        } */
+        /* ---------- Sections ---------- */
+        main { padding: 56px 0 24px; }
+        .section { margin-bottom: 64px; }
+        .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+        .section-title { font-size: 1.6rem; font-weight: 700; letter-spacing: -0.01em; display: flex; align-items: center; gap: 12px; }
+        .section-title i {
+            width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center;
+            font-size: 1rem; color: #fff; background: var(--gradient);
+        }
+        .section-sub { color: var(--muted); font-size: 0.95rem; }
 
-        .logo-container img {
-            max-width: 100%;
-            max-height: 100%;
-            object-fit: contain;
+        .card {
+            background: var(--surface); border: 1px solid var(--border);
+            border-radius: var(--radius); box-shadow: var(--shadow);
         }
 
-        /* .dark-mode .logo-container {
-            background-color: #475569;
-        } */
-
-        /* Publication modal styles */
-        .publication-modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0,0,0,0.9);
-            z-index: 1000;
-            overflow-y: auto;
-            padding: 2rem;
+        .chip {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 4px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 500;
+            background: var(--chip-bg); color: var(--chip-text);
         }
+        .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 
-        .publication-content {
-            background-color: white;
-            margin: 2rem auto;
-            max-width: 1500px;
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-        }
+        /* ---------- About ---------- */
+        .about { display: flex; flex-direction: column; gap: 28px; }
+        .about p { font-size: 1.06rem; color: var(--text); }
+        .about h3 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 12px; font-family: var(--font); font-weight: 600; }
+        .interests { margin-top: auto; padding-top: 24px; border-top: 1px solid var(--border); }
 
-        .dark-mode .publication-content {
-            background-color: rgba(51, 65, 85, 0.95);
-        }
-
-        .publication-header {
-            padding: 1.5rem;
-            border-bottom: 1px solid #e2e8f0;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: linear-gradient(90deg, #2A7B9B 0%, #57C785 100%);
-        }
-
-        .dark-mode .publication-header {
-            border-color: #475569;
-        }
-
-        .publication-body {
-            display: flex;
-            flex-direction: column;
-            padding: 1.5rem;
-        }
-
-        .publication-item {
-            display: flex;
-            margin-bottom: 2rem;
-            border-bottom: 1px solid #e2e8f0;
-            padding-bottom: 1.5rem;
-        }
-
-        .dark-mode .publication-item {
-            border-color: #475569;
-        }
-
-        .publication-media {
-            flex: 0 0 40%;
-            margin-right: 1.5rem;
-        }
-
-        .publication-media iframe,
-        .publication-media img {
-            width: 100%;
-            /* height now scales automatically from width */
-            aspect-ratio: 16 / 9;   /* ➜ height = width × (9/16) */
-            border-radius: 6px;
-        }
-
-        .publication-info {
-            flex: 1;
-        }
-
-        .close-btn {
-            cursor: pointer;
-            font-size: 1.5rem;
-            color: #64748b;
-        }
-
-        .dark-mode .close-btn {
-            color: #94a3b8;
-        }
-
-        @media (max-width: 1200px) {
-            .publication-item {
-                flex-direction: column;
+        /* ---------- Research areas: text on top, three core visuals below ---------- */
+        .areas { display: flex; flex-direction: column; gap: 24px; }
+        .area { overflow: hidden; transition: transform 0.25s, box-shadow 0.25s; }
+        .area:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+        .area-body { padding: 24px 28px; display: flex; flex-direction: column; gap: 14px; }
+        .area h3 { font-size: 1.25rem; }
+        .area p { color: var(--muted); font-size: 0.95rem; }
+        .area-media { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 4px; }
+        .area-media figure { margin: 0; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+        .area-media .yt, .area-media .shot { border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
+        .area-media .shot { display: block; aspect-ratio: 16 / 9; background: #000; }
+        .area-media .shot img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+        .area-media .shot:hover img { transform: scale(1.03); }
+        .area-media .yt .play { width: 46px; height: 46px; font-size: 1.05rem; }
+        .area-media figcaption { font-size: 0.8rem; color: var(--muted); line-height: 1.35; }
+        .area-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; margin-top: auto; padding-top: 4px; }
+        .area-foot .link-btn { flex-shrink: 0; margin-left: auto; }
+        @media (max-width: 760px) {
+            .area-body { padding: 20px 22px 24px; }
+            /* On phones the three visuals become a swipeable row */
+            .area-media {
+                grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 82%;
+                overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px;
             }
-            
-            .publication-media {
-                margin-right: 0;
-                margin-bottom: 1rem;
-            }
+            .area-media figure { scroll-snap-align: start; }
         }
 
-        .justify {
-            text-align: justify; 
+        /* ---------- Projects ---------- */
+        .projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+        @media (max-width: 400px) { .projects { grid-template-columns: 1fr; } }
+        .project { display: flex; flex-direction: column; overflow: hidden; transition: transform 0.25s, box-shadow 0.25s; }
+        .project:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+        /* Logos are made for light backgrounds, so they sit on a small white plate in both themes */
+        .project-logo {
+            flex-shrink: 0; height: 40px; max-width: 92px; padding: 4px 8px; border-radius: 8px;
+            background: #fff; border: 1px solid var(--border); display: grid; place-items: center;
+        }
+        .project-logo img { max-height: 30px; max-width: 76px; object-fit: contain; }
+        .project-logo.on-dark { background: #13212a; } /* for logos drawn in white */
+        .project-logo img[src$=".svg"] { width: 76px; }
+        .project-body { padding: 16px 20px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+        .project-head { display: flex; align-items: center; gap: 10px; min-height: 40px; }
+        .project-head h3 { flex: 1; min-width: 0; }
+        .project h3 { font-size: 1.15rem; }
+        .state { font-size: 0.72rem; font-weight: 600; padding: 2px 10px; border-radius: 999px; background: var(--surface-2); color: var(--muted); white-space: nowrap; }
+        .state.live { background: var(--chip-bg); color: var(--chip-text); }
+        .project-meta { font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+        .project-meta span { white-space: nowrap; }
+        .project-body > p:not(.project-meta) { font-size: 0.92rem; color: var(--muted); }
+        .project-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: auto; padding-top: 8px; font-size: 0.9rem; }
+        .project-foot a { font-weight: 600; text-decoration: none; }
+        .project-foot a:hover { text-decoration: underline; }
+        .project-foot a i { font-size: 0.75em; }
+        .link-btn {
+            border: none; background: none; padding: 0; cursor: pointer;
+            color: var(--accent-text); font-weight: 600; font-size: 0.95rem;
+        }
+        .link-btn:hover { text-decoration: underline; }
+
+        /* Lightweight YouTube embed: shows a thumbnail, loads the player only on click */
+        .yt {
+            position: relative; display: block; width: 100%; aspect-ratio: 16 / 9;
+            padding: 0; border: 0; background: #000; cursor: pointer; overflow: hidden;
+        }
+        .yt img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s, opacity 0.3s; opacity: 0.92; }
+        .yt:hover img { transform: scale(1.03); opacity: 1; }
+        .yt .play {
+            position: absolute; inset: 0; margin: auto; width: 64px; height: 64px; border-radius: 50%;
+            background: rgba(255, 255, 255, 0.92); color: var(--brand);
+            display: grid; place-items: center; font-size: 1.4rem; padding-left: 4px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); transition: transform 0.2s;
+        }
+        .yt:hover .play { transform: scale(1.08); }
+        .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+        /* ---------- Publications ---------- */
+        .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+        .filter {
+            padding: 7px 16px; border-radius: 999px; cursor: pointer; font-size: 0.9rem; font-weight: 500;
+            border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+            transition: all 0.2s;
+        }
+        .filter:hover { color: var(--text); border-color: var(--muted); }
+        .filter[aria-pressed="true"] { background: var(--gradient); border-color: transparent; color: #fff; }
+        .filter i { margin-right: 6px; font-size: 0.8em; }
+        .filter-sep { width: 1px; align-self: stretch; background: var(--border); margin: 4px 4px; }
+
+        .year-group { display: grid; grid-template-columns: 80px 1fr; gap: 16px; }
+        .year-group + .year-group { margin-top: 32px; }
+        .year { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; color: var(--muted); padding-top: 18px; }
+        .pubs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+        @media (max-width: 600px) {
+            .year-group { grid-template-columns: 1fr; gap: 8px; }
+            .year { padding-top: 0; }
         }
 
-        /* Background overlay for content */
-        .content-overlay {
-            background-color: rgba(248, 250, 252, 0.9);
+        .pub { padding: 18px 22px; border-left: 4px solid var(--brand); }
+        .pub-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+        .venue { font-weight: 700; font-size: 0.8rem; letter-spacing: 0.04em; color: var(--accent-text); text-transform: uppercase; }
+        .topic { font-size: 0.8rem; color: var(--muted); }
+        .topic::before { content: '·'; margin-right: 8px; }
+        .status { font-size: 0.75rem; font-weight: 600; padding: 2px 10px; border-radius: 999px; background: var(--surface-2); color: var(--muted); }
+        .pub h3 { font-family: var(--font); font-size: 1.05rem; font-weight: 600; line-height: 1.4; }
+        .pub h3 a { color: var(--text); text-decoration: none; }
+        .pub h3 a:hover { color: var(--accent-text); text-decoration: underline; }
+        .pub h3 a i { font-size: 0.7em; margin-left: 6px; color: var(--muted); }
+
+        .authors { font-size: 0.88rem; color: var(--muted); margin-top: 6px; }
+        .authors strong { color: var(--text); font-weight: 600; }
+        .pub-extra { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 0.8rem; color: var(--muted); margin-top: 6px; }
+        .pub-extra a { font-weight: 600; text-decoration: none; }
+        .pub-extra a:hover { text-decoration: underline; }
+        .pub-extra a i { font-size: 0.75em; }
+        .pub-body.no-media { grid-template-columns: 1fr; }
+        .pub details { margin-top: 10px; }
+        .pub summary {
+            cursor: pointer; color: var(--accent-text); font-size: 0.9rem; font-weight: 600;
+            list-style: none; display: inline-flex; align-items: center; gap: 8px;
+        }
+        .pub summary::-webkit-details-marker { display: none; }
+        .pub summary i { transition: transform 0.2s; font-size: 0.75rem; }
+        .pub details[open] summary i { transform: rotate(90deg); }
+        .pub-body { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 24px; margin-top: 16px; align-items: start; }
+        .pub-body p { color: var(--muted); font-size: 0.95rem; hyphens: auto; }
+        .pub-media { border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
+        .pub-media a { display: block; background: #000; }
+        .pub-media img { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; }
+        .pub-media .light-figure { background: #fff; }
+        @media (max-width: 760px) { .pub-body { grid-template-columns: 1fr; } }
+
+        .more-link { display: inline-flex; gap: 8px; align-items: center; margin-top: 24px; font-weight: 600; text-decoration: none; }
+        .more-link:hover { text-decoration: underline; }
+
+        /* ---------- About, Education + Skills row ---------- */
+        .two-col { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; margin-bottom: 64px; }
+        @media (max-width: 900px) { .two-col { grid-template-columns: 1fr; gap: 64px; } }
+        .two-col .section { margin-bottom: 0; display: flex; flex-direction: column; }
+        .two-col .card { flex: 1; }
+        .two-col .card, #about .card { padding: 28px; }
+        @media (max-width: 600px) { .two-col .card, #about .card { padding: 22px; } }
+
+        .timeline { list-style: none; margin: 0; padding: 0; }
+        .timeline li { position: relative; padding-left: 68px; }
+        .timeline li + li { margin-top: 28px; }
+        .timeline li:not(:last-child)::after {
+            content: ''; position: absolute; left: 23px; top: 56px; bottom: -20px; width: 2px; background: var(--border);
+        }
+        .logo {
+            position: absolute; left: 0; top: 0; width: 48px; height: 48px; border-radius: 50%;
+            background: #fff; border: 1px solid var(--border); padding: 8px; display: grid; place-items: center;
+        }
+        .logo img { width: 100%; height: 100%; object-fit: contain; }
+        .timeline h3 { font-size: 1.1rem; }
+        .timeline .where { display: flex; flex-wrap: wrap; gap: 4px 12px; color: var(--muted); font-size: 0.92rem; margin: 4px 0 8px; }
+        .timeline .when { font-variant-numeric: tabular-nums; }
+        .timeline .thesis { font-size: 0.93rem; }
+        .timeline .thesis strong { font-weight: 600; }
+
+        /* Skills: one row per area (icon, area + tools, level), rows spread to the Education card's height */
+        .two-col .card.skills { list-style: none; margin: 0; padding-top: 10px; padding-bottom: 10px; display: flex; flex-direction: column; justify-content: space-between; }
+        .skill { display: flex; align-items: center; gap: 14px; padding: 14px 0; }
+        .skill + .skill { border-top: 1px solid var(--border); }
+        .skill-icon {
+            flex: none; width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center;
+            background: var(--chip-bg); color: var(--chip-text); font-size: 1rem;
+        }
+        .skill-info { flex: 1; min-width: 0; }
+        .skill h3 { font-family: var(--font); font-size: 0.98rem; font-weight: 600; }
+        .skill p { font-size: 0.88rem; color: var(--muted); margin-top: 2px; }
+        .level {
+            flex: none; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.03em;
+            padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted);
         }
 
-        .dark-mode .content-overlay {
-            background-color: rgba(30, 41, 59, 0.9);
-        }
+        /* ---------- Footer ---------- */
+        footer { border-top: 1px solid var(--border); margin-top: 64px; padding: 28px 0; color: var(--muted); font-size: 0.9rem; }
+        .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+        footer a { color: var(--muted); }
+        footer .credit { font-size: 0.78rem; flex: 1 1 320px; text-align: center; }
     </style>
 </head>
-<body class="text-gray-800">
-    <!-- Dark Mode Toggle -->
-    <div class="fixed top-4 right-4 z-50">
-        <button id="darkModeToggle" class="px-3 p-2 rounded-full bg-white shadow-lg text-gray-800 hover:bg-gray-100 transition">
-            <i class="fas fa-moon"></i>
-        </button>
-    </div>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- Header Section -->
-    <header class="gradient-bg text-white py-16">
-        <div class="container mx-auto px-6 flex flex-col md:flex-row items-center">
-            <div class="md:w-1/3 flex justify-center mb-8 md:mb-0">
-                <div class="w-60 h-60 rounded-full border-4 border-white overflow-hidden shadow-xl">
-                    <img src="images/crop.jpeg" alt="Profile Photo" class="w-full h-full object-cover">
+    <!-- Navigation -->
+    <nav class="nav" aria-label="Main">
+        <div class="container wide nav-inner">
+            <a class="nav-brand" href="#top">Mario A.V. Saucedo</a>
+            <ul class="nav-links">
+                <li><a href="#top">About Me</a></li>
+                <li><a href="#research">Research</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#publications">Publications</a></li>
+                <li><a href="#education">Education</a></li>
+            </ul>
+            <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">
+                <i class="fas fa-moon" aria-hidden="true"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="hero" id="top">
+        <div class="container wide hero-grid">
+            <div class="hero-copy">
+                <div class="hero-id">
+                    <div class="portrait">
+                        <picture>
+                            <source srcset="images/portrait.webp" type="image/webp">
+                            <img src="images/portrait.jpg" alt="Portrait of Mario Alberto Valdes Saucedo" width="112" height="112">
+                        </picture>
+                    </div>
+                    <div>
+                        <h1 class="hero-name">Mario Alberto Valdes Saucedo</h1>
+                        <p class="hero-role">PhD student · Robotics &amp; AI</p>
+                    </div>
+                </div>
+                <p class="hero-lede">
+                    I am a PhD student at Luleå University of Technology in northern Sweden, specializing in robotics and AI.
+                    My research focuses on developing algorithms that enable semantic scene understanding and contextual
+                    reasoning for robotic systems, with an emphasis on field deployments in unstructured environments.
+                </p>
+                <ul class="hero-facts">
+                    <li><i class="fas fa-university" aria-hidden="true"></i>Luleå University of Technology</li>
+                    <li><i class="fas fa-map-marker-alt" aria-hidden="true"></i>Luleå, Sweden</li>
+                    <li><i class="fas fa-envelope" aria-hidden="true"></i><a href="mailto:Mario.A_Saucedo@hotmail.com">Mario.A_Saucedo@hotmail.com</a></li>
+                </ul>
+                <div class="socials">
+                    <a class="social" href="https://scholar.google.com/citations?user=spsQuzkAAAAJ" target="_blank" rel="noopener">
+                        <i class="ai ai-google-scholar" aria-hidden="true"></i>Google Scholar
+                    </a>
+                    <a class="social" href="https://www.linkedin.com/in/mario-alberto-valdes-saucedo-2aa9a0153" target="_blank" rel="noopener">
+                        <i class="fab fa-linkedin-in" aria-hidden="true"></i>LinkedIn
+                    </a>
+                    <a class="social" href="https://github.com/Mario-Saucedo" target="_blank" rel="noopener">
+                        <i class="fab fa-github" aria-hidden="true"></i>GitHub
+                    </a>
+                    <!-- Put the PDF at the site root as cv.pdf -->
+                    <a class="social" href="cv.pdf" download="Mario_Valdes_Saucedo_CV.pdf">
+                        <i class="fas fa-file-arrow-down" aria-hidden="true"></i>Download CV
+                    </a>
+                    <!-- TODO: add the ORCID iD, e.g.
+                    <a class="social" href="https://orcid.org/0000-0000-0000-0000" target="_blank" rel="noopener"><i class="fab fa-orcid" aria-hidden="true"></i>ORCID</a> -->
                 </div>
             </div>
-            <div class="md:w-2/3 text-center md:text-left px-6">
-                <h1 class="text-4xl md:text-5xl font-bold mb-2">Mario Alberto Valdes Saucedo</h1>
-                <h2 class="text-2xl md:text-3xl font-semibold mb-4">PhD Student in Robotics & AI</h2>
-                <div class="space-y-2 mb-6">
-                    <div class="flex items-center">
-                        <i class="fas fa-envelope text-white-500 mr-3"></i>
-                        <span class="text-white-700">Mario.A_Saucedo@hotmail.com</span>
-                    </div>
-                    <div class="flex items-center">
-                        <i class="fas fa-map-marker-alt text-white-500 mr-3"></i>
-                        <span class="text-white-700">Lulea, Sweden</span>
-                    </div>
-                </div>
-                <div class="flex flex-wrap justify-center md:justify-start gap-4">
-                    <a href="#" target="_blank" class="px-6 py-2 border border-white text-white rounded-full font-medium hover:bg-white hover:text-teal-600 transition">Download CV</a>
-                    <a href="https://mx.linkedin.com/in/mario-alberto-valdes-saucedo-2aa9a0153" target="_blank" class="px-3 py-2 border border-white text-white rounded-full font-medium hover:bg-white hover:text-teal-600 transition">
-                        <i class="fab fa-linkedin-in"></i>
-                    </a>
-                    <a href="https://github.com/Mario-Saucedo" target="_blank" class="px-3 py-2 border border-white text-white rounded-full font-medium hover:bg-white hover:text-teal-600 transition">
-                        <i class="fab fa-github"></i>
-                    </a>
-                    <a href="https://scholar.google.com/citations?user=spsQuzkAAAAJ&hl=sv&oi=ao" target="_blank" class="px-3.5 py-2 border border-white text-white rounded-full font-medium hover:bg-white hover:text-teal-600 transition">
-                        <i class="ai ai-google-scholar"></i>
-                    </a>
-                    <a href="#" target="_blank" class="px-3 py-2 border border-white text-white rounded-full font-medium hover:bg-white hover:text-teal-600 transition">
-                        <i class="fab fa-orcid"></i>
-                    </a>
+            <div class="world" data-world data-base="hero3d/" data-state="idle">
+                <div class="world-stage">
+                    <img class="world-poster" src="hero3d/poster.webp" width="1000" height="1000" alt="" loading="lazy">
+                    <canvas role="img" aria-label="Interactive 3D cut-away of a world with a city, an office, a forest, a snowy forest, a mine, a cave and a metro station. A Spot robot walks through all of them and builds a 3D scene graph of objects, areas, environments and the world."></canvas>
+                    <span class="world-hint">Drag to orbit · Ctrl + scroll to zoom</span>
+                    <noscript><p class="world-noscript">Enable JavaScript to explore the 3D model.</p></noscript>
                 </div>
             </div>
         </div>
     </header>
 
-    <!-- Main Content -->
-    <main class="container mx-auto px-6 py-12">
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            <!-- Left Column -->
-            <div class="lg:col-span-2 space-y-8">
-                <!-- About Section -->
-                <section class="card bg-white p-8 rounded-lg shadow-md border border-gray-100">
-                    <h2 class="text-2xl font-bold mb-6 flex items-center section-title">
-                        <i class="fas fa-robot mr-3 text-teal-500"></i> About Me
-                    </h2>
-                    <p class="justify text-gray-700 mb-4">
-                        I am a PhD student at Lulea University of Thecnology in northen Sweden, specializing in robotics and AI. My research focuses on developing algorithms that enable semanctic scene understanding and contextual reasoning for robotic systems, with an emphasis on field deployments for unstructures environments.
-                    </p>
-                    <!-- <p class="justify text-gray-700">
-                        With extensive experience in ROS, computer vision, and machine learning, I've published multiple papers in top-tier robotics conferences and journals. I'm particularly interested in applying AI techniques to solve real-world robotic challenges in healthcare, manufacturing, and service industries.
-                    </p> -->
-                </section>
+    <main id="main" class="container">
 
-                <!-- Experience Section -->
-                <section class="card bg-white p-8 rounded-lg shadow-md border border-gray-100">
-                    <h2 class="text-2xl font-bold mb-6 flex items-center section-title">
-                        <i class="fas fa-university mr-3 text-teal-500"></i> Education
-                    </h2>
-                    <div class="space-y-8">
-                        <!-- Timeline Item 1 -->
-                        <div class="timeline-item relative pl-16">
-                            <div class="absolute left-0 top-0 logo-container">
-                                <img src="images/ltu_logo.png" alt="LTU Logo">
-                            </div>
-                            <h3 class="text-gray-800 text-xl font-bold">PhD in Robotics & AI</h3>
-                            <div class="flex flex-wrap items-center text-gray-600 mb-2">
-                                <span class="mr-4">Luleå University of Technology</span>
-                                <span class="text-sm">Jun 2022 - Present</span>
-                            </div>
-                            <ul class="list-disc pl-5 text-gray-700 space-y-2">
-                                <li>Thesys title: Towards human-inspired perception in robotic systems by leveraging computational methods for semantic understanding.</li>
-                            </ul>
+        <!-- Research areas (paper counts and venues are filled in from the publication list) -->
+        <section class="section" id="research">
+            <div class="section-head">
+                <h2 class="section-title"><i class="fas fa-flask" aria-hidden="true"></i>Research</h2>
+                <p class="section-sub">Research areas and related publications.</p>
+            </div>
+            <div class="areas">
+                <article class="card area">
+                    <div class="area-body">
+                        <h3>Computer Vision</h3>
+                        <p>Perception that keeps working when conditions are poor, such as darkness and glare underground. This includes event-camera and LiDAR fusion that tracks people in complete darkness, lightweight camera–LiDAR 3D object detection, muck pile segmentation from drone point clouds, fiducial markers for guided drone landing, and zero-shot detection of mineral deposits for multi-robot mining missions.</p>
+                        <div class="area-media">
+                            <figure>
+                                <button class="yt" type="button" data-yt="kIJ61VyIVTM" aria-label="Play video: Event camera and LiDAR human tracking">
+                                    <img src="images/video/kIJ61VyIVTM.webp" alt="" loading="lazy">
+                                    <span class="play"><i class="fas fa-play" aria-hidden="true"></i></span>
+                                </button>
+                                <figcaption>Event + LiDAR human tracking · IFAC 2023</figcaption>
+                            </figure>
+                            <figure>
+                                <button class="yt" type="button" data-yt="Zh13OObp15Q" aria-label="Play video: TFMarker">
+                                    <img src="images/video/Zh13OObp15Q.webp" alt="" loading="lazy">
+                                    <span class="play"><i class="fas fa-play" aria-hidden="true"></i></span>
+                                </button>
+                                <figcaption>TFMarker guided drone landing · ICCAS 2024</figcaption>
+                            </figure>
+                            <figure>
+                                <a class="shot" href="images/one.webp" target="_blank" rel="noopener">
+                                    <img src="images/one.webp" alt="UAV-built point cloud of a mine tunnel with the segmented muck pile highlighted" loading="lazy">
+                                </a>
+                                <figcaption>MSL3D muck pile segmentation · MED 2023</figcaption>
+                            </figure>
                         </div>
-
-                        <!-- Timeline Item 2 -->
-                        <div class="timeline-item relative pl-16">
-                            <div class="absolute left-0 top-0 logo-container">
-                                <img src="images/tec_logo.png" alt="Tec Logo">
-                            </div>
-                            <h3 class="text-gray-800 text-xl font-bold">MSc in Science of Engineering</h3>
-                            <div class="flex flex-wrap items-center text-gray-600 mb-2">
-                                <span class="mr-4">Tecnológico de Monterrey</span>
-                                <span class="text-sm">Sep 2018 - Dec 2020</span>
-                            </div>
-                            <ul class="list-disc pl-5 text-gray-700 space-y-2">
-                                <li>Thesys title: Software architecture proposal for navigation and decisions of autonomous ground vehicles in controlled environments with unavoidable collision scenarios.</li>
-                            </ul>
-                        </div>
-
-                        <!-- Timeline Item 3 -->
-                        <div class="timeline-item relative pl-16">
-                            <div class="absolute left-0 top-0 logo-container">
-                                <img src="images/tec_logo.png" alt="Tec Logo">
-                            </div>
-                            <h3 class="text-gray-800 text-xl font-bold">BSc in Mechatronics</h3>
-                            <div class="flex flex-wrap items-center text-gray-600 mb-2">
-                                <span class="mr-4">Tecnológico de Monterrey</span>
-                                <span class="text-sm">Jun 2013 - Aug 2018</span>
-                            </div>
-                            <!-- <ul class="list-disc pl-5 text-gray-700 space-y-2">
-                                <li>Thesys title:  ...</li>
-                            </ul> -->
+                        <div class="area-foot">
+                            <div class="chips" data-venues="vision"></div>
+                            <button class="link-btn" type="button" data-show="vision">See papers →</button>
                         </div>
                     </div>
-                </section>
+                </article>
 
-                <!-- Projects Section -->
-                <section class="card bg-white p-8 rounded-lg shadow-md border border-gray-100">
-                    <h2 class="text-2xl font-bold mb-6 flex items-center section-title">
-                        <i class="fas fa-file-text mr-3 text-teal-500"></i> Publications
-                    </h2>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <!-- Project 1 -->
-                        <div class="project-card gradient-bg rounded-lg shadow-md overflow-hidden border border-gray-100 transition duration-300 cursor-pointer" onclick="openPublications('adaptive-human-robot')">
-                            <div class="video-container">
-                                <iframe src="https://www.youtube.com/embed/kIJ61VyIVTM?autoplay=1&mute=1&loop=1&controls=0&playlist=kIJ61VyIVTM" frameborder="0" allowfullscreen></iframe>
-                            </div>
-                            <div class="p-6">
-                                <h3 class="text-gray-800 font-bold text-lg mb-2">Computer Vision</h3>
-                                <!-- <p class="text-gray-600 text-sm mb-4">Proposed multi-modal vision systems combining RGB-D data and point clouds for robust object recognition in perceptualy degraded enviroments.</p> -->
-                                <span class="inline-block bg-green-300 text-gray-800 px-3 py-1 rounded-full text-xs font-medium">IFAC 2023</span>
-                                <span class="inline-block bg-green-300 text-gray-800 px-3 py-1 rounded-full text-xs font-medium">MED 2023</span>
-                                <span class="inline-block bg-green-300 text-gray-800 px-3 py-1 rounded-full text-xs font-medium">MED 2024</span>
-                                <span class="inline-block bg-green-300 text-gray-800 px-3 py-1 rounded-full text-xs font-medium">ICCAS 2024</span>
-                            </div>
+                <article class="card area">
+                    <div class="area-body">
+                        <h3>Semantic Scene Understanding</h3>
+                        <p>Robots rarely see a whole scene at once. Belief Scene Graphs fill in the gaps: graph neural networks trained on 3D scene graphs estimate which unseen objects are likely present, where they probably are, and what each object can be used for, with an LLM-based spatial ontology adding commonsense. Validated in real indoor experiments, including on a legged robot.</p>
+                        <div class="area-media">
+                            <figure>
+                                <button class="yt" type="button" data-yt="hsGlSCa12iY" aria-label="Play video: Belief Scene Graphs">
+                                    <img src="images/video/hsGlSCa12iY.webp" alt="" loading="lazy">
+                                    <span class="play"><i class="fas fa-play" aria-hidden="true"></i></span>
+                                </button>
+                                <figcaption>Belief Scene Graphs · ICRA 2024</figcaption>
+                            </figure>
+                            <figure>
+                                <button class="yt" type="button" data-yt="f0tqtPVFZ2A" aria-label="Play video: Estimating Commonsense Scene Composition on Belief Scene Graphs">
+                                    <img src="images/video/f0tqtPVFZ2A.webp" alt="" loading="lazy">
+                                    <span class="play"><i class="fas fa-play" aria-hidden="true"></i></span>
+                                </button>
+                                <figcaption>Commonsense scene composition · ICRA 2025</figcaption>
+                            </figure>
+                            <figure>
+                                <button class="yt" type="button" data-yt="BDCMVx2GiQE" aria-label="Play video: Commonsense Affordance Estimation on 3D Scene Graphs">
+                                    <img src="images/video/BDCMVx2GiQE.webp" alt="" loading="lazy">
+                                    <span class="play"><i class="fas fa-play" aria-hidden="true"></i></span>
+                                </button>
+                                <figcaption>Commonsense affordances · IROS 2024</figcaption>
+                            </figure>
                         </div>
-
-                        <!-- Project 2 -->
-                        <div class="project-card gradient-bg rounded-lg shadow-md overflow-hidden border border-gray-100 transition duration-300 cursor-pointer" onclick="openPublications('object-recognition')">
-                            <div class="video-container">
-                                <iframe src="https://www.youtube.com/embed/ZRf0krEkHZ0?autoplay=1&mute=1&loop=1&controls=0&playlist=ZRf0krEkHZ0" frameborder="0" allowfullscreen></iframe>
-                            </div>
-                            <div class="p-6">
-                                <h3 class="text-gray-800 font-bold text-lg mb-2">Traversability Estimation</h3>
-                                <!-- <p class="text-gray-600 text-sm mb-4">Created a multi-modal vision system combining RGB-D data and point clouds for robust object recognition in cluttered environments.</p> -->
-                                <span class="inline-block bg-green-300 text-gray-800 px-3 py-1 rounded-full text-xs font-medium">ROBIO 2023</span>
-                                <span class="inline-block bg-green-300 text-gray-800 px-3 py-1 rounded-full text-xs font-medium">ESWA 2024</span>
-                            </div>
-                        </div>
-
-                        <!-- Project 3 -->
-                        <div class="project-card gradient-bg rounded-lg shadow-md overflow-hidden border border-gray-100 transition duration-300 cursor-pointer" onclick="openPublications('tactile-manipulation')">
-                            <div class="video-container">
-                                <iframe src="https://www.youtube.com/embed/hsGlSCa12iY?autoplay=1&mute=1&loop=1&controls=0&playlist=hsGlSCa12iY" frameborder="0" allowfullscreen></iframe>
-                            </div>
-                            <div class="p-6">
-                                <h3 class="text-gray-800 font-bold text-lg mb-2">Semantic Scene Understanding</h3>
-                                <!-- <p class="text-gray-600 text-sm mb-4">Designed a tactile feedback system for robotic grasping that improves success rate by 45% for delicate objects.</p> -->
-                                <span class="inline-block bg-green-300 text-gray-800 px-3 py-1 rounded-full text-xs font-medium">ICRA 2024</span>
-                                <span class="inline-block bg-green-300 text-gray-800 px-3 py-1 rounded-full text-xs font-medium">IROS 2024</span>
-                                <span class="inline-block bg-green-300 text-gray-800 px-3 py-1 rounded-full text-xs font-medium">ICRA 2025</span>
-                            </div>
-                        </div>
-
-                        <!-- Project 4 -->
-                        <div class="project-card gradient-bg rounded-lg shadow-md overflow-hidden border border-gray-100 transition duration-300 cursor-pointer" onclick="openPublications('locomotion-control')">
-                            <div class="video-container">
-                                <iframe src="https://www.youtube.com/embed/aae73HyCE_A?autoplay=1&mute=1&loop=1&controls=0&playlist=aae73HyCE_A" frameborder="0" allowfullscreen></iframe>
-                            </div>
-                            <div class="p-6">
-                                <h3 class="text-gray-800 font-bold text-lg mb-2">3D Scene Graphs</h3>
-                                <!-- <p class="text-gray-600 text-sm mb-4">Developed model predictive control algorithms for stable bipedal locomotion over uneven terrain.</p> -->
-                                <span class="inline-block bg-green-300 text-gray-800 px-3 py-1 rounded-full text-xs font-medium">IROS 2025</span>
-                            </div>
+                        <div class="area-foot">
+                            <div class="chips" data-venues="scene"></div>
+                            <button class="link-btn" type="button" data-show="scene">See papers →</button>
                         </div>
                     </div>
-                </section>
+                </article>
+
+                <article class="card area">
+                    <div class="area-body">
+                        <h3>Spatial Perception</h3>
+                        <p>3D scene graphs turn raw maps into a hierarchy of objects, areas and places that a robot can reason over. This work builds them in any environment, indoors or outdoors, by grouping objects into meaningful areas with label propagation, and makes them actionable: layered graphs that drive autonomous inspection missions and scalable path planning in changing scenes.</p>
+                        <div class="area-media">
+                            <figure>
+                                <button class="yt" type="button" data-yt="aae73HyCE_A" aria-label="Play video: From Entities to Areas">
+                                    <img src="images/video/aae73HyCE_A.webp" alt="" loading="lazy">
+                                    <span class="play"><i class="fas fa-play" aria-hidden="true"></i></span>
+                                </button>
+                                <figcaption>From Entities to Areas · Mechatronics 2026</figcaption>
+                            </figure>
+                            <figure>
+                                <a class="shot" href="images/papers/heterogeneous-mining.webp" target="_blank" rel="noopener">
+                                    <img src="images/papers/heterogeneous-mining.webp" alt="Explorer ground robot and Inspector legged robot in an abandoned mine, with the 3D scene graph built from the mission" loading="lazy">
+                                </a>
+                                <figcaption>Multi-robot mining missions · ICARCV 2026</figcaption>
+                            </figure>
+                            <figure>
+                                <a class="shot" href="images/papers/lsg-inspection.webp" target="_blank" rel="noopener">
+                                    <img src="images/papers/lsg-inspection.webp" alt="Spot legged robot inspecting parked cars on a university campus" loading="lazy">
+                                </a>
+                                <figcaption>Scene-graph inspection with Spot · IROS 2025</figcaption>
+                            </figure>
+                        </div>
+                        <div class="area-foot">
+                            <div class="chips" data-venues="graphs"></div>
+                            <button class="link-btn" type="button" data-show="graphs">See papers →</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card area">
+                    <div class="area-body">
+                        <h3>Traversability Estimation</h3>
+                        <p>Deciding where a ground robot can safely drive, from building corridors to off-road terrain and mine tunnels. Learned terrain segmentation is fused with surface geometry into real-time traversability maps for reactive navigation; newer work uses vision-language models and estimates how uncertain their terrain judgements are.</p>
+                        <div class="area-media">
+                            <figure>
+                                <button class="yt" type="button" data-yt="ZRf0krEkHZ0" aria-label="Play video: EAT subterranean experiments">
+                                    <img src="images/video/ZRf0krEkHZ0.webp" alt="" loading="lazy">
+                                    <span class="play"><i class="fas fa-play" aria-hidden="true"></i></span>
+                                </button>
+                                <figcaption>EAT in a mine tunnel · ESWA 2024</figcaption>
+                            </figure>
+                            <figure>
+                                <button class="yt" type="button" data-yt="jSMMqlYomTg" aria-label="Play video: EAT outdoor experiments">
+                                    <img src="images/video/jSMMqlYomTg.webp" alt="" loading="lazy">
+                                    <span class="play"><i class="fas fa-play" aria-hidden="true"></i></span>
+                                </button>
+                                <figcaption>EAT outdoors · ESWA 2024</figcaption>
+                            </figure>
+                            <figure>
+                                <a class="shot" href="images/papers/vlm-traversability.webp" target="_blank" rel="noopener">
+                                    <img src="images/papers/vlm-traversability.webp" alt="Forest and road scenes with the estimated traversability and its uncertainty overlaid" loading="lazy">
+                                </a>
+                                <figcaption>VLM traversability + uncertainty · IFAC 2026</figcaption>
+                            </figure>
+                        </div>
+                        <div class="area-foot">
+                            <div class="chips" data-venues="traversability"></div>
+                            <button class="link-btn" type="button" data-show="traversability">See papers →</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card area">
+                    <div class="area-body">
+                        <h3>Exploration &amp; Mapping</h3>
+                        <p>Graph-based exploration planners, terrain-aware ground–aerial navigation and compact map sharing for multi-robot teams in large, GPS-denied environments, plus earlier work on navigation and decision-making for autonomous ground vehicles.</p>
+                        <div class="area-media">
+                            <figure>
+                                <button class="yt" type="button" data-yt="f9BnK34XkuQ" aria-label="Play video: RecNet">
+                                    <img src="images/video/f9BnK34XkuQ.webp" alt="" loading="lazy">
+                                    <span class="play"><i class="fas fa-play" aria-hidden="true"></i></span>
+                                </button>
+                                <figcaption>RecNet map sharing · ICRA 2024</figcaption>
+                            </figure>
+                            <figure>
+                                <a class="shot" href="images/papers/ground-aerial-navigation.webp" target="_blank" rel="noopener">
+                                    <img src="images/papers/ground-aerial-navigation.webp" alt="Ground robot and aerial robot exploring an underground mine" loading="lazy">
+                                </a>
+                                <figcaption>Ground–aerial exploration · ICRA 2025</figcaption>
+                            </figure>
+                            <figure>
+                                <a class="shot" href="images/papers/stage.webp" target="_blank" rel="noopener">
+                                    <img src="images/papers/stage.webp" alt="Spot legged robot exploring an underground corridor" loading="lazy">
+                                </a>
+                                <figcaption>STAGE exploration · ICRA 2024</figcaption>
+                            </figure>
+                        </div>
+                        <div class="area-foot">
+                            <div class="chips" data-venues="navigation"></div>
+                            <button class="link-btn" type="button" data-show="navigation">See papers →</button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Projects (funding acknowledged in the papers) -->
+        <section class="section" id="projects">
+            <div class="section-head">
+                <h2 class="section-title"><i class="fas fa-diagram-project" aria-hidden="true"></i>Projects</h2>
+                <p class="section-sub">Research projects I have collaborated in.</p>
+            </div>
+            <div class="projects">
+                <article class="card project">
+                    <div class="project-body">
+                        <div class="project-head"><span class="project-logo"><img src="images/projects/persephone.png" alt="PERSEPHONE logo" loading="lazy"></span><h3>PERSEPHONE</h3><span class="state live">Ongoing</span></div>
+                        <p class="project-meta"><span>Horizon Europe</span> · <span>GA 101138451</span> · <span>2024–2026</span></p>
+                        <p>Autonomous exploration and extraction of deep mineral deposits: smaller, autonomous mining machines with risk-aware navigation that reach critical raw materials in deep and abandoned mines.</p>
+                        <div class="project-foot">
+                            <a href="https://www.persephone-mining.eu/" target="_blank" rel="noopener">Website <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card project">
+                    <div class="project-body">
+                        <div class="project-head"><span class="project-logo"><img src="images/projects/spear.png" alt="SPEAR logo" loading="lazy"></span><h3>SPEAR</h3><span class="state live">Ongoing</span></div>
+                        <p class="project-meta"><span>Horizon Europe</span> · <span>GA 101119774</span> · <span>2023–2027</span></p>
+                        <p>Spatial Perception and Embodied Autonomy Research: co-designing the bodies and brains of flying robots, pairing evolved drone designs with deep-learning perception and navigation.</p>
+                        <div class="project-foot">
+                            <a href="https://www.spear-robotics.com/" target="_blank" rel="noopener">Website <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card project">
+                    <div class="project-body">
+                        <div class="project-head"><span class="project-logo"><img src="images/projects/circuless.png" alt="CIRCULess logo" loading="lazy"></span><h3>CIRCULess</h3><span class="state live">Ongoing</span></div>
+                        <p class="project-meta"><span>Horizon Europe</span> · <span>GA 101138330</span> · <span>2024–2027</span></p>
+                        <p>Upcycling concrete and timber-based waste from construction and manufacturing into high-quality secondary materials, supported by digital tools across the value chain.</p>
+                        <div class="project-foot">
+                            <a href="https://circuless-project.eu/" target="_blank" rel="noopener">Website <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card project">
+                    <!-- No official logo found; swap this for an <img> if the project has one -->
+                    <div class="project-body">
+                        <div class="project-head"><h3>AUTONOMIC</h3><span class="state live">Ongoing</span></div>
+                        <p class="project-meta"><span>Interreg Aurora</span> · <span>Region Norrbotten</span> · <span>2025–2028</span></p>
+                        <p>Autonomous Robots for Environmental Monitoring of Nordic Regions: AI-driven robots that routinely sample snow, water and soil to track industrial and climate-related pollutants across Sweden and Finland.</p>
+                        <div class="project-foot">
+                            <a href="https://www.ltu.se/en/research/research-subjects/robotics-and-ai/research-projects/the-project-archive/2025-11-04-autonomic" target="_blank" rel="noopener">Project page <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ROBOBUILDER hidden for now: no paper found acknowledging Vinnova 2024-02476
+                <article class="card project">
+                    No official logo found; swap this for an <img> if the project has one
+                    <div class="project-body">
+                        <div class="project-head"><h3>ROBOBUILDER</h3><span class="state live">Ongoing</span></div>
+                        <p class="project-meta"><span>Vinnova</span> · <span>2024-02476</span> · <span>2024–2026</span></p>
+                        <p>Robotized installation of infrastructure in underground mines with Boliden: robots, autonomy and 5G connectivity for heavy routine tasks, demonstrated at Renströmsgruvan and LTU's Subterranean Lab.</p>
+                        <div class="project-foot">
+                            <a href="https://www.vinnova.se/en/p/robotized-installation-of-infrastructure-in-underground-mines/" target="_blank" rel="noopener">Project page <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+                </article>
+                -->
+
+                <article class="card project">
+                    <!-- No official logo found; swap this for an <img> if the project has one -->
+                    <div class="project-body">
+                        <div class="project-head"><h3>ReNAM</h3><span class="state">Completed</span></div>
+                        <p class="project-meta"><span>Vinnova</span> · <span>2022-03006</span> · <span>2023–2026</span></p>
+                        <p>Reactive navigation for autonomous mining machines with Epiroc and Algoryx: sensing, localization and physics-based simulation for driverless trucks in ramps and mixed traffic, demonstrated at the Kvarntorp test mine.</p>
+                        <div class="project-foot">
+                            <a href="https://www.vinnova.se/en/p/renam/" target="_blank" rel="noopener">Project page <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card project">
+                    <!-- No official logo found; swap this for an <img> if the project has one -->
+                    <div class="project-body">
+                        <div class="project-head"><h3>GAIA</h3><span class="state">Completed</span></div>
+                        <p class="project-meta"><span>Bo Rydin Foundation</span> · <span>SCA</span> · <span>2024–2026</span></p>
+                        <p>AI-based segmentation of individual trees in natural forest environments, building a virtual twin of the forest as the basis for intelligent decision support.</p>
+                        <div class="project-foot">
+                            <a href="https://www.ltu.se/en/research/research-subjects/robotics-and-ai/research-projects/the-project-archive/2025-10-30-gaia" target="_blank" rel="noopener">Project page <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card project">
+                    <!-- No official logo found; swap this for an <img> if the project has one -->
+                    <div class="project-body">
+                        <div class="project-head"><h3>RoboDemo</h3><span class="state">Completed</span></div>
+                        <p class="project-meta"><span>Interreg NPA</span> · <span>Region Norrbotten</span> · <span>2022–2025</span></p>
+                        <p>Demonstrating new-generation robotics and smart manufacturing to SMEs in the Northern Periphery and Arctic region, with case studies such as rock pile detection in underground mines.</p>
+                        <div class="project-foot">
+                            <a href="https://www.ltu.se/en/research/research-subjects/robotics-and-ai/research-projects/the-project-archive/2023-12-07-robodemo" target="_blank" rel="noopener">Project page <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card project">
+                    <!-- No official logo found; swap this for an <img> if the project has one -->
+                    <div class="project-body">
+                        <div class="project-head"><h3>BerryAI</h3><span class="state">Completed</span></div>
+                        <p class="project-meta"><span>NorrlandsNavet</span> · <span>2024–2025</span></p>
+                        <p>Camera-based detection and sorting of four wild Nordic berry types with convolutional neural networks, with a field-test prototype to cut emissions and seasonal labour in berry picking.</p>
+                        <div class="project-foot">
+                            <a href="https://www.ltu.se/en/research/research-subjects/robotics-and-ai/research-projects/the-project-archive/2025-10-30-berryai" target="_blank" rel="noopener">Project page <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card project">
+                    <div class="project-body">
+                        <div class="project-head"><span class="project-logo"><img src="images/projects/m4mining.png" alt="m4mining logo" loading="lazy"></span><h3>m4mining</h3><span class="state">Completed</span></div>
+                        <p class="project-meta"><span>Horizon Europe</span> · <span>GA 101091462</span> · <span>2023–2025</span></p>
+                        <p>Multi-scale, multi-sensor mapping and monitoring of mine sites, combining drone-borne hyperspectral and LiDAR sensing with satellite data for safer operations and closure.</p>
+                        <div class="project-foot">
+                            <a href="https://www.m4mining.eu/" target="_blank" rel="noopener">Website <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card project">
+                    <div class="project-body">
+                        <div class="project-head"><span class="project-logo"><img src="images/projects/nexgensims.png" alt="NEXGEN SIMS logo" loading="lazy"></span><h3>NEXGEN SIMS</h3><span class="state">Completed</span></div>
+                        <p class="project-meta"><span>Horizon 2020</span> · <span>GA 101003591</span> · <span>2021–2024</span></p>
+                        <p>Next-generation carbon-neutral pilots for smart intelligent mining systems: autonomy, connectivity and electrified fleets demonstrated at large-scale mine sites.</p>
+                        <div class="project-foot">
+                            <a href="https://www.nexgensims.eu/" target="_blank" rel="noopener">Website <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card project">
+                    <!-- No official logo found; swap this for an <img> if the project has one -->
+                    <div class="project-body">
+                        <div class="project-head"><h3>SUM · SP14</h3><span class="state">Completed</span></div>
+                        <p class="project-meta"><span>Sustainable Underground Mining</span> · <span>LKAB &amp; Swedish Energy Agency</span></p>
+                        <p>Autonomous Drones for Underground Mining Operations, a research project in the SUM academic programme on drones that inspect GPS-denied mines on their own.</p>
+                        <div class="project-foot">
+                            <a href="https://www.ltu.se/en/research/research-subjects/robotics-and-ai/research-projects/the-project-archive/2023-12-07-sum" target="_blank" rel="noopener">Project page <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card project">
+                    <div class="project-body">
+                        <div class="project-head"><span class="project-logo on-dark"><img src="images/projects/mbzirc.svg" alt="MBZIRC logo" loading="lazy"></span><h3>MBZIRC Maritime</h3><span class="state">Completed</span></div>
+                        <p class="project-meta"><span>ASPIRE</span> · <span>Maritime Grand Challenge</span></p>
+                        <p>International robotics competition where aerial and surface vehicles cooperate without GNSS to locate target vessels at sea and offload goods from them autonomously.</p>
+                        <div class="project-foot">
+                            <a href="https://www.mbzirc.com/grand-challenge" target="_blank" rel="noopener">Website <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card project">
+                    <!-- No official logo found; swap this for an <img> if the project has one -->
+                    <div class="project-body">
+                        <div class="project-head"><h3>APARAIT</h3><span class="state">Completed</span></div>
+                        <p class="project-meta"><span>Applied AI DIH North</span> · <span>Adopticum</span></p>
+                        <p>Showing how recent AI advances in optical metrology and robotics can enable autonomous crop harvesting, together with innovative farmers, as the basis for a new innovation platform.</p>
+                        <div class="project-foot">
+                            <a href="https://aidih.se/en/home" target="_blank" rel="noopener">Website <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Publications -->
+        <section class="section" id="publications">
+            <div class="section-head">
+                <h2 class="section-title"><i class="fas fa-file-lines" aria-hidden="true"></i>Publications</h2>
+                <p class="section-sub" id="pubCount"></p>
             </div>
 
-            <!-- Right Column -->
-            <div class="space-y-8">
-                <!-- Skills Section -->
-                <section class="card bg-white p-8 rounded-lg shadow-md border border-gray-100">
-                    <h2 class="text-2xl font-bold mb-6 flex items-center section-title">
-                        <i class="fas fa-cogs mr-3 text-teal-500"></i> Technical Skills
-                    </h2>
-                    <div class="space-y-6">
-                        <div>
-                            <h3 class="text-gray-800 font-semibold mb-2">Programming</h3>
-                            <div class="skill-bar">
-                                <div class="skill-progress" style="width: 95%"></div>
-                            </div>
-                            <div class="flex justify-between text-xs text-gray-600 mt-1">
-                                <span>Python, C++</span>
-                                <span>Advanced</span>
-                            </div>
-                        </div>
-                        
-                        <div>
-                            <h3 class="text-gray-800 font-semibold mb-2">Machine Learning</h3>
-                            <div class="skill-bar">
-                                <div class="skill-progress" style="width: 90%"></div>
-                            </div>
-                            <div class="flex justify-between text-xs text-gray-600 mt-1">
-                                <span>PyTorch, PyTorch Geometric</span>
-                                <span>Advanced</span>
-                            </div>
-                        </div>
-                        
-                        <div>
-                            <h3 class="text-gray-800 font-semibold mb-2">Robotics Frameworks</h3>
-                            <div class="skill-bar">
-                                <div class="skill-progress" style="width: 85%"></div>
-                            </div>
-                            <div class="flex justify-between text-xs text-gray-600 mt-1">
-                                <span>ROS/ROS2</span>
-                                <span>Advanced</span>
-                            </div>
-                        </div>
-                        
-                        <div>
-                            <h3 class="text-gray-800 font-semibold mb-2">Computer Vision</h3>
-                            <div class="skill-bar">
-                                <div class="skill-progress" style="width: 80%"></div>
-                            </div>
-                            <div class="flex justify-between text-xs text-gray-600 mt-1">
-                                <span>OpenCV, Open3D</span>
-                                <span>Advanced</span>
-                            </div>
-                        </div>
-                        
-                        <div>
-                            <h3 class="text-gray-800 font-semibold mb-2">Simulation</h3>
-                            <div class="skill-bar">
-                                <div class="skill-progress" style="width: 75%"></div>
-                            </div>
-                            <div class="flex justify-between text-xs text-gray-600 mt-1">
-                                <span>Gazebo</span>
-                                <span>Intermediate</span>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- Publications Section -->
-                <section class="card bg-white p-8 rounded-lg shadow-md border border-gray-100">
-                    <h2 class="text-2xl font-bold mb-6 flex items-center section-title">
-                        <i class="fas fa-file-text mr-3 text-teal-500"></i> Selected Publications
-                    </h2>
-                    <div class="space-y-4">
-                        <div class="border-l-4 border-teal-500 pl-4">
-                            <a href="https://arxiv.org/abs/2505.02405" target="_blank" class="hover:underline">
-                                <h3 class="text-gray-800 font-semibold">Estimating Commonsense Scene Composition on Belief Scene Graphs</h3>
-                                <p class="text-sm text-gray-600">ICRA 2025</p>
-                            </a>
-                        </div>
-                        <div class="border-l-4 border-teal-500 pl-4">
-                            <a href="https://ieeexplore.ieee.org/abstract/document/10802560" target="_blank" class="hover:underline">
-                                <h3 class="text-gray-800 font-semibold">Leveraging Computation of Expectation Models for Commonsense Affordance Estimation on 3D Scene Graphs</h3>
-                                <p class="text-sm text-gray-600">IROS 2024</p>
-                            </a>
-                        </div>
-                        <div class="border-l-4 border-teal-500 pl-4">
-                            <a href="https://ieeexplore.ieee.org/abstract/document/10611352" target="_blank" class="hover:underline">
-                                <h3 class="text-gray-800 font-semibold">Belief Scene Graphs: Expanding Partial Scenes with Objects through Computation of Expectation</h3>
-                                <p class="text-sm text-gray-600">ICRA 2024</p>
-                            </a>
-                        </div>
-                        <div class="border-l-4 border-teal-500 pl-4">
-                            <a href="https://www.sciencedirect.com/science/article/pii/S0957417423034218" target="_blank" class="hover:underline">
-                                <h3 class="text-gray-800 font-semibold">Eat: Environment Agnostic Traversability for Reactive Navigation</h3>
-                                <p class="text-sm text-gray-600">ESWA 2024</p>
-                            </a>
-                        </div>
-                    </div>
-                    <a href="https://scholar.google.com/citations?user=spsQuzkAAAAJ&hl=sv&oi=ao" target="_blank" class="inline-block mt-4 text-teal-500 hover:underline text-sm">View all publications →</a>
-                </section>
-
-                <!-- Education Section -->
-                <!-- <section class="card bg-white p-8 rounded-lg shadow-md border border-gray-100">
-                    <h2 class="text-2xl font-bold mb-6 flex items-center section-title">
-                        <i class="fas fa-briefcase mr-3 text-teal-500"></i> EU Projects
-                    </h2>
-                    <ul class="space-y-6 pl-5" style="list-style-type: square;">
-                        <li>
-                            <h3 class="text-gray-800 font-bold">PERSEPHONE</h3>
-                            <p class="text-gray-600">Stanford University</p>
-                        </li>
-                        <li>
-                            <h3 class="text-gray-800 font-bold">SPEAR</h3>
-                            <p class="text-gray-600">ETH Zurich</p>
-                        </li>
-                        <li>
-                            <h3 class="text-gray-800 font-bold">BSc in Mechanical Engineering</h3>
-                            <p class="text-gray-600">University of Cambridge</p>
-                        </li>
-                    </ul>
-                </section> -->
-                <!-- <section class="card bg-white p-8 rounded-lg shadow-md border border-gray-100">
-                    <h2 class="text-2xl font-bold mb-6 flex items-center section-title">
-                        <i class="fas fa-briefcase mr-3 text-teal-500"></i> EU Projects
-                    </h2>
-                    <div class="space-y-6">
-                        <div class="flex items-start">
-                            <div class="project-container mr-4 flex-shrink-0">
-                                <img src="images/ltu_logo.png" alt="Stanford Logo">
-                            </div>
-                            <div>
-                                <h3 class="text-gray-800 font-bold">PhD in Robotics</h3>
-                                <p class="text-gray-600">Stanford University</p>
-                                <p class="text-sm text-gray-500">2017 - 2021</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start">
-                            <div class="project-container mr-4 flex-shrink-0">
-                                <img src="images/tec_logo.png" alt="ETH Zurich Logo">
-                            </div>
-                            <div>
-                                <h3 class="text-gray-800 font-bold">MSc in Electrical Engineering</h3>
-                                <p class="text-gray-600">ETH Zurich</p>
-                                <p class="text-sm text-gray-500">2014 - 2016</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start">
-                            <div class="project-container mr-4 flex-shrink-0">
-                                <img src="images/tec_logo.png" alt="Cambridge Logo">
-                            </div>
-                            <div>
-                                <h3 class="text-gray-800 font-bold">BSc in Mechanical Engineering</h3>
-                                <p class="text-gray-600">University of Cambridge</p>
-                                <p class="text-sm text-gray-500">2010 - 2014</p>
-                            </div>
-                        </div>
-                    </div>
-                </section> -->
+            <div class="filters" role="group" aria-label="Filter publications">
+                <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
+                <button class="filter" type="button" data-filter="scene" aria-pressed="false">Semantic Scene Understanding</button>
+                <button class="filter" type="button" data-filter="graphs" aria-pressed="false">Spatial Perception</button>
+                <button class="filter" type="button" data-filter="traversability" aria-pressed="false">Traversability</button>
+                <button class="filter" type="button" data-filter="vision" aria-pressed="false">Computer Vision</button>
+                <button class="filter" type="button" data-filter="navigation" aria-pressed="false">Exploration &amp; Mapping</button>
+                <span class="filter-sep" aria-hidden="true"></span>
+                <button class="filter toggle" type="button" id="firstOnly" aria-pressed="false"><i class="fas fa-user" aria-hidden="true"></i>First-author only</button>
             </div>
+
+            <!-- 2026 -->
+            <div class="year-group">
+                <div class="year">2026</div>
+                <ol class="pubs">
+                    <li class="card pub" data-topic="graphs" data-first="true">
+                        <div class="pub-meta"><span class="venue">ICARCV 2026</span><span class="topic">Spatial Perception</span></div>
+                        <h3><a href="https://arxiv.org/abs/2609.37419" target="_blank" rel="noopener">Towards Spatial Perception for Heterogeneous Robot Collaboration in Subterranean Mining Environments<i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></h3>
+                        <p class="authors"><strong>M.A.V. Saucedo</strong>, A. Patel, C. Kanellakis, G. Nikolakopoulos</p>
+                        <details>
+                            <summary><i class="fas fa-chevron-right" aria-hidden="true"></i>Abstract &amp; figure</summary>
+                            <div class="pub-body">
+                                <div class="pub-media">
+                                    <a href="images/papers/heterogeneous-mining.webp" target="_blank" rel="noopener">
+                                        <img src="images/papers/heterogeneous-mining.webp" alt="Explorer ground robot and Inspector legged robot in an abandoned mine, with the 3D scene graph and inspection targets built from the mission" loading="lazy">
+                                    </a>
+                                </div>
+                                <p>The autonomous extraction of deep mineral deposits in abandoned underground mines is fundamentally a multi-agent integration problem. No single platform simultaneously offers the mobility to traverse kilometers of degraded drifts and the sensing payload required to characterize an ore body. This article presents the onboard perception pipeline that bridges two heterogeneous agents within the PERSEPHONE autonomous mining mission. Which consist of a lightweight Explorer robot that maps an unknown mine and generates a 3D scene graph of inspection targets, by running a zero-shot, vision-language semantic segmentation stack that detects mineral deposits directly from natural-language prompts. The map and the graph are then handed to a second Inspector robot, which carries an advanced sensing payload and uses them to plan close-range inspection viewpoints. We detail the complete pipeline, with emphasis on the geometric abstraction that turns raw detections into actionable inspection targets, spanning per-view bounding-box generation, cross-view box merging, plane fitting, and polygon extraction, and we report an extensive field validation in a subterranean test facility and in an active magnesite mine, covering both iron-vein and magnesite mineralization under realistic, perceptually degraded conditions.</p>
+                            </div>
+                        </details>
+                    </li>
+
+                    <li class="card pub" data-topic="traversability" data-first="false">
+                        <div class="pub-meta"><span class="venue">IFAC 2026</span><span class="topic">Traversability</span></div>
+                        <h3><a href="https://arxiv.org/abs/2609.08583" target="_blank" rel="noopener">Estimating Semantic Ambiguity via Gaussian Context Distributions for VLM-Driven Traversability Analysis<i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></h3>
+                        <p class="authors">R. Häuselmann, <strong>M.A.V. Saucedo</strong>, C. Kanellakis, G. Nikolakopoulos</p>
+                        <details>
+                            <summary><i class="fas fa-chevron-right" aria-hidden="true"></i>Abstract &amp; figure</summary>
+                            <div class="pub-body">
+                                <div class="pub-media">
+                                    <a href="images/papers/vlm-traversability.webp" target="_blank" rel="noopener">
+                                        <img src="images/papers/vlm-traversability.webp" alt="Forest and road scenes with the estimated traversability and its uncertainty overlaid" loading="lazy">
+                                    </a>
+                                </div>
+                                <p>Autonomous navigation in unstructured environments requires robust scene understanding, yet Vision-Language Models (VLMs) often suffer from semantic ambiguity, where conflicting predictions can lead to dangerous failures. To address this, we present a novel pipeline for vision-based traversability estimation that explicitly models contextual uncertainty. Our approach utilizes Conceptual Anchoring to ground open-vocabulary VLM predictions onto a continuous physical traversability scale. By formulating the model&#x27;s responses as a Gaussian Context Distribution (GCD), we derive both a dense traversability map and a dense uncertainty map based on the statistical properties of the distribution. Experimental validation on the real-world GOOSE dataset demonstrates that our proposed uncertainty metric effectively correlates with sources of ambiguity, such as visual artifacts and mixed terrain overlap. The method exhibits competitive performance while offering the distinct advantage of providing statistical uncertainty estimates to address semantic ambiguity, enabling safer and more reliable autonomous behavior in complex outdoor settings.</p>
+                            </div>
+                        </details>
+                    </li>
+
+                    <li class="card pub" data-topic="graphs" data-first="true">
+                        <div class="pub-meta"><span class="venue">Mechatronics 2026</span><span class="topic">Spatial Perception</span></div>
+                        <h3><a href="https://www.sciencedirect.com/science/article/pii/S095741582600053X" target="_blank" rel="noopener">From Entities to Areas: A Semantically Driven Clustering Approach for Area Delimitation on 3D Scene Graphs<i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></h3>
+                        <p class="authors"><strong>M.A.V. Saucedo</strong>, A. Patel, T.-F. Blounas, C. Kanellakis, G. Nikolakopoulos</p>
+                        <details>
+                            <summary><i class="fas fa-chevron-right" aria-hidden="true"></i>Abstract &amp; video</summary>
+                            <div class="pub-body">
+                                <div class="pub-media">
+                                    <button class="yt" type="button" data-yt="aae73HyCE_A" aria-label="Play video: From Entities to Areas">
+                                        <img src="images/video/aae73HyCE_A.webp" alt="" loading="lazy">
+                                        <span class="play"><i class="fas fa-play" aria-hidden="true"></i></span>
+                                    </button>
+                                </div>
+                                <p>3D scene graph (3DSG) generation is a rapidly evolving field that plays a significant role in robotic autonomy. Traditionally, the focus has been on indoor environments, where robots understand and navigate spaces by abstracting objects and geometric information in a structured graph format. Expanding upon this idea, this paper introduces a 3DSG construction architecture, which enables scene-agnostic abstraction of the environment, with the goal of facilitating the adoption of 3DSG for autonomous agents in both indoor and outdoor environments. We propose a novel approach for area delimitation in 3DSGs that leverages label propagation to cluster entities (i.e. objects of interest) into areas that are both semantically and topologically distinguishable within a scene. Towards this end, we establish label propagation for 3DSGs, by formulating a dynamic set of propagation factors that accommodate to the relevance of semantic information and their natural decay through the topological structure of the 3DSG. Additionally, to achieve scene-agnostic area delimitation, we introduce a single-step optimization process for the calculation of clutter-aware propagation factors based on the approximation of an optimal set of factors that maximize inter-area eccentricity while minimizing intra-area eccentricity. Finally, the proposed framework is extensively validated through simulations and real-world deployments using a Boston Dynamics Spot legged robot and a Clearpath Husky mobile robot. The experimental results showcase the scalability of the proposed framework to indoor and outdoor environments for real-time 3DSG construction.</p>
+                            </div>
+                        </details>
+                    </li>
+
+                    <li class="card pub" data-topic="graphs" data-first="false">
+                        <div class="pub-meta"><span class="venue">T-FR 2026</span><span class="topic">Spatial Perception</span></div>
+                        <h3><a href="https://ieeexplore.ieee.org/abstract/document/11500498" target="_blank" rel="noopener">xFLIE: Leveraging Actionable Hierarchical Scene Representation for Autonomous Semantic-Aware Inspection Missions<i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></h3>
+                        <p class="authors">V.K. Viswanathan, <strong>M.A.V. Saucedo</strong>, S.G. Satpute, C. Kanellakis, G. Nikolakopoulos</p>
+                        <p class="pub-extra"><a href="https://arxiv.org/abs/2412.19571" target="_blank" rel="noopener">arXiv <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></p>
+                        <details>
+                            <summary><i class="fas fa-chevron-right" aria-hidden="true"></i>Abstract &amp; video</summary>
+                            <div class="pub-body">
+                                <div class="pub-media">
+                                    <button class="yt" type="button" data-yt="cG1AHuhSHNc" aria-label="Play video: xFLIE">
+                                        <img src="images/video/cG1AHuhSHNc.webp" alt="" loading="lazy">
+                                        <span class="play"><i class="fas fa-play" aria-hidden="true"></i></span>
+                                    </button>
+                                </div>
+                                <p>We present a novel architecture aimed towards incremental construction and exploitation of a hierarchical 3D scene graph representation during semantic-aware inspection missions. Inspection planning, particularly of distributed targets in previously unseen environments, presents an opportunity to exploit the semantic structure of the scene during reasoning, navigation and scene understanding. Motivated by this, we propose the 3D Layered Semantic Graph (3DLSG), a hierarchical inspection scene graph constructed in an incremental manner and organized into abstraction layers that support planning demands in real-time. To address the task of semantic-aware inspection, a mission framework, termed as Enhanced First-Look Inspect Explore (xFLIE), that tightly couples the 3DLSG with an inspection planner is proposed. We assess the performance through simulations and experimental trials, evaluating target-selection, path-planning and semantic navigation tasks over the 3DLSG model. The scenarios presented are diverse, ranging from city-scale distributed to solitary infrastructure targets in simulated worlds and subsequent outdoor and subterranean environment deployments onboard a quadrupedal robot. The proposed method successfully demonstrates incremental construction and planning over the 3DLSG representation to meet the objectives of the missions. Furthermore, the framework demonstrates successful semantic navigation tasks over the structured interface at the end of the inspection missions. Finally, we report multiple orders of magnitude reduction in path-planning time compared to conventional volumetric-map-based methods over various environment scale, demonstrating the planning efficiency and scalability of the proposed approach.</p>
+                            </div>
+                        </details>
+                    </li>
+                </ol>
+            </div>
+
+            <!-- 2025 -->
+            <div class="year-group">
+                <div class="year">2025</div>
+                <ol class="pubs">
+                    <li class="card pub" data-topic="graphs" data-first="false">
+                        <div class="pub-meta"><span class="venue">IROS 2025</span><span class="topic">Spatial Perception</span></div>
+                        <h3><a href="https://ieeexplore.ieee.org/abstract/document/11246795" target="_blank" rel="noopener">SPADE: Towards Scalable Path Planning Architecture on Actionable Multi-Domain 3D Scene Graphs<i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></h3>
+                        <p class="authors">V.K. Viswanathan, A. Patel, <strong>M.A.V. Saucedo</strong>, S.G. Satpute, C. Kanellakis, G. Nikolakopoulos</p>
+                        <p class="pub-extra"><a href="https://arxiv.org/abs/2505.19098" target="_blank" rel="noopener">arXiv <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></p>
+                        <details>
+                            <summary><i class="fas fa-chevron-right" aria-hidden="true"></i>Abstract &amp; figure</summary>
+                            <div class="pub-body">
+                                <div class="pub-media">
+                                    <a href="images/papers/spade.webp" target="_blank" rel="noopener">
+                                        <img src="images/papers/spade.webp" alt="Multi-domain 3D scene graph built over a point cloud of an urban environment" loading="lazy">
+                                    </a>
+                                </div>
+                                <p>In this work, we introduce SPADE, a path planning framework designed for autonomous navigation in dynamic environments using 3D scene graphs. SPADE combines hierarchical path planning with local geometric awareness to enable collision-free movement in dynamic scenes. The framework bifurcates the planning problem into two: (a) solving the sparse abstract global layer plan and (b) iterative path refinement across denser lower local layers in step with local geometric scene navigation. To ensure efficient extraction of a feasible route in a dense multi-task domain scene graphs, the framework enforces informed sampling of traversable edges prior to path-planning. This removes extraneous information not relevant to path-planning and reduces the overall planning complexity over a graph. Existing approaches address the problem of path planning over scene graphs by decoupling hierarchical and geometric path evaluation processes. Specifically, this results in an inefficient replanning over the entire scene graph when encountering path obstructions blocking the original route. In contrast, SPADE prioritizes local layer planning coupled with local geometric scene navigation, enabling navigation through dynamic scenes while maintaining efficiency in computing a traversable route. We validate SPADE through extensive simulation experiments and real-world deployment on a quadrupedal robot, demonstrating its efficacy in handling complex and dynamic scenarios.</p>
+                            </div>
+                        </details>
+                    </li>
+
+                    <li class="card pub" data-topic="graphs" data-first="false">
+                        <div class="pub-meta"><span class="venue">IROS 2025</span><span class="topic">Spatial Perception</span></div>
+                        <h3><a href="https://ieeexplore.ieee.org/abstract/document/11247521" target="_blank" rel="noopener">An Actionable Hierarchical Scene Representation Enhancing Autonomous Inspection Missions in Unknown Environments<i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></h3>
+                        <p class="authors">V.K. Viswanathan, <strong>M.A.V. Saucedo</strong>, S.G. Satpute, C. Kanellakis, G. Nikolakopoulos</p>
+                        <p class="pub-extra"><a href="https://arxiv.org/abs/2412.19582" target="_blank" rel="noopener">arXiv <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></p>
+                        <details>
+                            <summary><i class="fas fa-chevron-right" aria-hidden="true"></i>Abstract &amp; figure</summary>
+                            <div class="pub-body">
+                                <div class="pub-media">
+                                    <a href="images/papers/lsg-inspection.webp" target="_blank" rel="noopener">
+                                        <img src="images/papers/lsg-inspection.webp" alt="Spot legged robot inspecting parked cars on a university campus" loading="lazy">
+                                    </a>
+                                </div>
+                                <p>In this article, we present the Layered Semantic Graphs (LSG), a novel actionable hierarchical scene graph, fully integrated with a multi-modal mission planner, the FLIE: A First-Look based Inspection and Exploration planner. The novelty of this work stems from aiming to address the task of maintaining an intuitive and multi-resolution scene representation, while simultaneously offering a tractable foundation for planning and scene understanding during an ongoing inspection mission of apriori unknown targets-of-interest in an unknown environment. The proposed LSG scheme is composed of locally nested hierarchical graphs, at multiple layers of abstraction, with the abstract concepts grounded on the functionality of the integrated FLIE planner. Furthermore, LSG encapsulates real-time semantic segmentation models that offer extraction and localization of desired semantic elements within the hierarchical representation. This extends the capability of the inspection planner, which can then leverage LSG to make an informed decision to inspect a particular semantic of interest. We also emphasize the hierarchical and semantic path-planning capabilities of LSG, which could extend inspection missions by improving situational awareness for human operators in an unknown environment. The validity of the proposed scheme is proven through extensive evaluations of the proposed architecture in simulations, as well as experimental field deployments on a Boston Dynamics Spot quadruped robot in urban outdoor environment settings.</p>
+                            </div>
+                        </details>
+                    </li>
+
+                    <li class="card pub" data-topic="scene" data-first="true">
+                        <div class="pub-meta"><span class="venue">ICRA 2025</span><span class="topic">Semantic Scene Understanding</span></div>
+                        <h3><a href="https://ieeexplore.ieee.org/abstract/document/11127920" target="_blank" rel="noopener">Estimating Commonsense Scene Composition on Belief Scene Graphs<i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></h3>
+                        <p class="authors"><strong>M.A.V. Saucedo</strong>, V.K. Viswanathan, C. Kanellakis, G. Nikolakopoulos</p>
+                        <p class="pub-extra"><a href="https://arxiv.org/abs/2505.02405" target="_blank" rel="noopener">arXiv <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></p>
+                        <details>
+                            <summary><i class="fas fa-chevron-right" aria-hidden="true"></i>Abstract &amp; video</summary>
+                            <div class="pub-body">
+                                <div class="pub-media">
+                                    <button class="yt" type="button" data-yt="f0tqtPVFZ2A" aria-label="Play video: Estimating Commonsense Scene Composition on Belief Scene Graphs">
+                                        <img src="images/video/f0tqtPVFZ2A.webp" alt="" loading="lazy">
+                                        <span class="play"><i class="fas fa-play" aria-hidden="true"></i></span>
+                                    </button>
+                                </div>
+                                <p>This work establishes the concept of commonsense scene composition, with a focus on extending Belief Scene Graphs by estimating the spatial distribution of unseen objects. Specifically, the commonsense scene composition capability refers to the understanding of the spatial relationships among related objects in the scene, which in this article is modeled as a joint probability distribution for all possible locations of the semantic object class. The proposed framework includes two variants of a Correlation Information (CECI) model for learning probability distributions: (i) a baseline approach based on a Graph Convolutional Network, and (ii) a neuro-symbolic extension that integrates a spatial ontology based on Large Language Models (LLMs). Furthermore, this article provides a detailed description of the dataset generation process for such tasks. Finally, the framework has been validated through multiple runs on simulated data, as well as in a real-world indoor environment, demonstrating its ability to spatially interpret scenes across different room types.</p>
+                            </div>
+                        </details>
+                    </li>
+
+                    <li class="card pub" data-topic="navigation" data-first="false">
+                        <div class="pub-meta"><span class="venue">ICRA 2025</span><span class="topic">Exploration &amp; Mapping</span></div>
+                        <h3><a href="https://ieeexplore.ieee.org/abstract/document/11128079" target="_blank" rel="noopener">A Hierarchical Graph-Based Terrain-Aware Autonomous Navigation Approach for Complementary Multimodal Ground-Aerial Exploration<i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></h3>
+                        <p class="authors">A. Patel, <strong>M.A.V. Saucedo</strong>, N. Stathoulopoulos, V.N. Sankaranarayanan, I. Tevetzidis, C. Kanellakis, G. Nikolakopoulos</p>
+                        <p class="pub-extra"><a href="https://arxiv.org/abs/2505.14859" target="_blank" rel="noopener">arXiv <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></p>
+                        <details>
+                            <summary><i class="fas fa-chevron-right" aria-hidden="true"></i>Abstract &amp; figure</summary>
+                            <div class="pub-body">
+                                <div class="pub-media">
+                                    <a href="images/papers/ground-aerial-navigation.webp" target="_blank" rel="noopener">
+                                        <img src="images/papers/ground-aerial-navigation.webp" alt="Ground robot and aerial robot exploring an underground mine, with the explored map and terrain-aware path" loading="lazy">
+                                    </a>
+                                </div>
+                                <p>Autonomous navigation in unknown environments is a fundamental challenge in robotics, particularly in coordinating ground and aerial robots to maximize exploration efficiency. This paper presents a novel approach that utilizes a hierarchical graph to represent the environment, encoding both geometric and semantic traversability. The framework enables the robots to compute a shared confidence metric, which helps the ground robot assess terrain and determine when deploying the aerial robot will extend exploration. The robot&#x27;s confidence in traversing a path is based on factors such as predicted volumetric gain, path traversability, and collision risk. A hierarchy of graphs is used to maintain an efficient representation of traversability and frontier information through multi-resolution maps. Evaluated in a real subterranean exploration scenario, the approach allows the ground robot to autonomously identify zones that are no longer traversable but suitable for aerial deployment. By leveraging this hierarchical structure, the ground robot can selectively share graph information on confidence-assessed frontier targets from parts of the scene, enabling the aerial robot to navigate beyond obstacles and continue exploration.</p>
+                            </div>
+                        </details>
+                    </li>
+                </ol>
+            </div>
+
+            <!-- 2024 -->
+            <div class="year-group">
+                <div class="year">2024</div>
+                <ol class="pubs">
+                    <li class="card pub" data-topic="vision" data-first="true">
+                        <div class="pub-meta"><span class="venue">ICCAS 2024</span><span class="topic">Computer Vision</span></div>
+                        <h3><a href="https://ieeexplore.ieee.org/abstract/document/10773374" target="_blank" rel="noopener">TFMarker: A Tangible Fiducial Pattern for Enabling Camera-assisted Guided Landing in SubT Environments<i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></h3>
+                        <p class="authors"><strong>M.A.V. Saucedo</strong>, A. Patel, N. Dahlquist, Y. Bai, B. Lindqvist, C. Kanellakis, G. Nikolakopoulos</p>
+                        <details>
+                            <summary><i class="fas fa-chevron-right" aria-hidden="true"></i>Abstract &amp; video</summary>
+                            <div class="pub-body">
+                                <div class="pub-media">
+                                    <button class="yt" type="button" data-yt="Zh13OObp15Q" aria-label="Play video: TFMarker">
+                                        <img src="images/video/Zh13OObp15Q.webp" alt="" loading="lazy">
+                                        <span class="play"><i class="fas fa-play" aria-hidden="true"></i></span>
+                                    </button>
+                                </div>
+                                <p>Visual servoing plays a crucial role in robotics, spanning across a great spectrum of applications from autonomous cars to aerial manipulation. This article proposes TFMarker, a novel tangible fiducial pattern for enabling camera-assisted guided landing of UAVs by using the visual features from color markers as the main source of information. TFMarker is structured around a 4-point fiducial marker, allowing for accurate, precise, and consistent pose estimation in different environments and lighting conditions, while also offering resilience to motion blur. The presented detection framework is based on a three-step architecture, where the first step uses Gaussian and color filtering in addition to morphological operation in order to generate a robust detection of the markers. The second step uses the Gift Wrapping Algorithm, to organize the same-color markers based on their relative positioning with respect to the off-color marker. Finally, the Perspective-n-Point optimization problem is solved in order to extract the pose (i.e. position and orientation) of the proposed pattern with respect to the vision sensor. The efficacy of the proposed scheme has been extensively validated in indoor and SubT environments for the task of autonomous landing using a custom-made UAV. The experimental results showcase the performance of the proposed method, which presents a better detection rate in both environments while retaining similar accuracy and precision to the baseline approach.</p>
+                            </div>
+                        </details>
+                    </li>
+
+                    <li class="card pub" data-topic="scene" data-first="true">
+                        <div class="pub-meta"><span class="venue">IROS 2024</span><span class="topic">Semantic Scene Understanding</span></div>
+                        <h3><a href="https://ieeexplore.ieee.org/abstract/document/10802560" target="_blank" rel="noopener">Leveraging Computation of Expectation Models for Commonsense Affordance Estimation on 3D Scene Graphs<i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></h3>
+                        <p class="authors"><strong>M.A.V. Saucedo</strong>, N. Stathoulopoulos, A. Patel, C. Kanellakis, G. Nikolakopoulos</p>
+                        <p class="pub-extra"><a href="https://arxiv.org/abs/2409.05392" target="_blank" rel="noopener">arXiv <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></p>
+                        <details>
+                            <summary><i class="fas fa-chevron-right" aria-hidden="true"></i>Abstract &amp; video</summary>
+                            <div class="pub-body">
+                                <div class="pub-media">
+                                    <button class="yt" type="button" data-yt="BDCMVx2GiQE" aria-label="Play video: Leveraging Computation of Expectation Models for Commonsense Affordance Estimation on 3D Scene Graphs">
+                                        <img src="images/video/BDCMVx2GiQE.webp" alt="" loading="lazy">
+                                        <span class="play"><i class="fas fa-play" aria-hidden="true"></i></span>
+                                    </button>
+                                </div>
+                                <p>This article studies the commonsense object affordance concept for enabling close-to-human task planning and task optimization of embodied robotic agents in urban environments. The focus of the object affordance is on reasoning how to effectively identify object&#x27;s inherent utility during the task execution, which in this work is enabled through the analysis of contextual relations of sparse information of 3D scene graphs. The proposed framework develops a Correlation Information (CECI) model to learn probability distributions using a Graph Convolutional Network, allowing to extract the commonsense affordance for individual members of a semantic class. The overall framework was experimentally validated in a real-world indoor environment, showcasing the ability of the method to level with human commonsense.</p>
+                            </div>
+                        </details>
+                    </li>
+
+                    <li class="card pub" data-topic="traversability" data-first="true">
+                        <div class="pub-meta"><span class="venue">ESWA 2024</span><span class="topic">Traversability</span></div>
+                        <h3><a href="https://www.sciencedirect.com/science/article/pii/S0957417423034218" target="_blank" rel="noopener">EAT: Environment Agnostic Traversability for Reactive Navigation<i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></h3>
+                        <p class="authors"><strong>M.A.V. Saucedo</strong>, A. Patel, C. Kanellakis, G. Nikolakopoulos</p>
+                        <details>
+                            <summary><i class="fas fa-chevron-right" aria-hidden="true"></i>Abstract &amp; video</summary>
+                            <div class="pub-body">
+                                <div class="pub-media">
+                                    <button class="yt" type="button" data-yt="jSMMqlYomTg" aria-label="Play video: EAT">
+                                        <img src="images/video/jSMMqlYomTg.webp" alt="" loading="lazy">
+                                        <span class="play"><i class="fas fa-play" aria-hidden="true"></i></span>
+                                    </button>
+                                </div>
+                                <p>This work presents EAT (Environment Agnostic Traversability for Reactive Navigation) a novel framework for traversability estimation in indoor, outdoor, subterranean (SubT) and other unstructured environments. The architecture provides updates on traversable regions online during the mission, adapts to varying environments, while being robust to noisy semantic image segmentation. The proposed framework considers terrain prioritization based on a novel decay exponential function to fuse the semantic information and geometric features extracted from RGB-D images to obtain the traversability of the scene. Moreover, EAT introduces an obstacle inflation mechanism on the traversability image, based on mean-window weighting module, allowing to adapt the proximity to untraversable regions. The overall architecture uses two LRASPP MobileNet V3 large Convolutional Neural Networks (CNN) for semantic segmentation over RGB images, where the first one classifies the terrain types and the second one classifies see-through obstacles in the scene. Additionally, the geometric features profile the underlying surface properties of the local scene, extracting normals from depth images. The proposed scheme was integrated with a control architecture in reactive navigation scenarios and was experimentally validated in indoor and outdoor environments as well as in subterranean environments with a Pioneer 3AT mobile robot.</p>
+                            </div>
+                        </details>
+                    </li>
+
+                    <li class="card pub" data-topic="vision" data-first="true">
+                        <div class="pub-meta"><span class="venue">MED 2024</span><span class="topic">Computer Vision</span></div>
+                        <h3><a href="https://ieeexplore.ieee.org/abstract/document/10566236" target="_blank" rel="noopener">BOX3D: Lightweight Camera-LiDAR Fusion for 3D Object Detection and Localization<i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></h3>
+                        <p class="authors"><strong>M.A.V. Saucedo</strong>, N. Stathoulopoulos, V. Sumathy, C. Kanellakis, G. Nikolakopoulos</p>
+                        <p class="pub-extra"><a href="https://arxiv.org/abs/2408.14941" target="_blank" rel="noopener">arXiv <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></p>
+                        <details>
+                            <summary><i class="fas fa-chevron-right" aria-hidden="true"></i>Abstract &amp; figure</summary>
+                            <div class="pub-body">
+                                <div class="pub-media">
+                                    <a href="images/two.webp" target="_blank" rel="noopener">
+                                        <img src="images/two.webp" alt="BOX3D pipeline: 3D bounding box generation, pairing and merging, and global map localization over a large urban point cloud" loading="lazy">
+                                    </a>
+                                </div>
+                                <p>Object detection and global localization play a crucial role in robotics, spanning across a great spectrum of applications from autonomous cars to multi-layered 3D Scene Graphs for semantic scene understanding. This article proposes BOX3D, a novel multi-modal and lightweight scheme for localizing objects of interest by fusing the information from RGB camera and 3D LiDAR. BOX3D is structured around a three-layered architecture, building up from the local perception of the incoming sequential sensor data to the global perception refinement that covers for outliers and the general consistency of each object&#x27;s observation. More specifically, the first layer handles the low-level fusion of camera and LiDAR data for initial 3D bounding box extraction. The second layer converts each LiDAR&#x27;s scan 3D bounding boxes to the world coordinate frame and applies a spatial pairing and merging mechanism to maintain the uniqueness of objects observed from different viewpoints. Finally, BOX3D integrates the third layer that supervises the consistency of the results on the global map iteratively, using a point-to-voxel comparison for identifying all points in the global map that belong to the object. Benchmarking results of the proposed novel architecture are showcased in multiple experimental trials on public state-of-the-art large-scale dataset of urban environments.</p>
+                            </div>
+                        </details>
+                    </li>
+
+                    <li class="card pub" data-topic="scene" data-first="true">
+                        <div class="pub-meta"><span class="venue">ICRA 2024</span><span class="topic">Semantic Scene Understanding</span></div>
+                        <h3><a href="https://ieeexplore.ieee.org/abstract/document/10611352" target="_blank" rel="noopener">Belief Scene Graphs: Expanding Partial Scenes with Objects through Computation of Expectation<i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></h3>
+                        <p class="authors"><strong>M.A.V. Saucedo</strong>, A. Patel, A. Saradagi, C. Kanellakis, G. Nikolakopoulos</p>
+                        <p class="pub-extra"><a href="https://arxiv.org/abs/2402.03840" target="_blank" rel="noopener">arXiv <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></p>
+                        <details>
+                            <summary><i class="fas fa-chevron-right" aria-hidden="true"></i>Abstract &amp; video</summary>
+                            <div class="pub-body">
+                                <div class="pub-media">
+                                    <button class="yt" type="button" data-yt="hsGlSCa12iY" aria-label="Play video: Belief Scene Graphs">
+                                        <img src="images/video/hsGlSCa12iY.webp" alt="" loading="lazy">
+                                        <span class="play"><i class="fas fa-play" aria-hidden="true"></i></span>
+                                    </button>
+                                </div>
+                                <p>In this article, we propose the novel concept of Belief Scene Graphs, which are utility-driven extensions of partial 3D scene graphs, that enable efficient high-level task planning with partial information. We propose a graph-based learning methodology for the computation of belief (also referred to as expectation) on any given 3D scene graph, which is then used to strategically add new nodes (referred to as blind nodes) that are relevant to a robotic mission. We propose the method of Computation of Expectation based on Correlation Information (CECI), to reasonably approximate real Belief/Expectation, by learning histograms from available training data. A novel Graph Convolutional Neural Network (GCN) model is developed, to learn CECI from a repository of 3D scene graphs. As no database of 3D scene graphs exists for the training of the novel CECI model, we present a novel methodology for generating a 3D scene graph dataset based on semantically annotated real-life 3D spaces. The generated dataset is then utilized to train the proposed CECI model and for extensive validation of the proposed method. We establish the novel concept of Belief Scene Graphs (BSG), as a core component to integrate expectations into abstract representations. This new concept is an evolution of the classical 3D scene graph concept and aims to enable high-level reasoning for task planning and optimization of a variety of robotics missions. The efficacy of the overall framework has been evaluated in an object search scenario, and has also been tested in a real-life experiment to emulate human common sense of unseen-objects.</p>
+                            </div>
+                        </details>
+                    </li>
+
+                    <li class="card pub" data-topic="navigation" data-first="false">
+                        <div class="pub-meta"><span class="venue">ICRA 2024</span><span class="topic">Exploration &amp; Mapping</span></div>
+                        <h3><a href="https://ieeexplore.ieee.org/abstract/document/10611602" target="_blank" rel="noopener">RecNet: An Invertible Point Cloud Encoding through Range Image Embeddings for Multi-Robot Map Sharing and Reconstruction<i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></h3>
+                        <p class="authors">N. Stathoulopoulos, <strong>M.A.V. Saucedo</strong>, A. Koval, G. Nikolakopoulos</p>
+                        <p class="pub-extra"><a href="https://arxiv.org/abs/2402.02192" target="_blank" rel="noopener">arXiv <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></p>
+                        <details>
+                            <summary><i class="fas fa-chevron-right" aria-hidden="true"></i>Abstract &amp; video</summary>
+                            <div class="pub-body">
+                                <div class="pub-media">
+                                    <button class="yt" type="button" data-yt="f9BnK34XkuQ" aria-label="Play video: RecNet">
+                                        <img src="images/video/f9BnK34XkuQ.webp" alt="" loading="lazy">
+                                        <span class="play"><i class="fas fa-play" aria-hidden="true"></i></span>
+                                    </button>
+                                </div>
+                                <p>In the field of resource-constrained robots and the need for effective place recognition in multi-robotic systems, this article introduces RecNet, a novel approach that concurrently addresses both challenges. The core of RecNet&#x27;s methodology involves a transformative process: it projects 3D point clouds into range images, compresses them using an encoder-decoder framework, and subsequently reconstructs the range image, restoring the original point cloud. Additionally, RecNet utilizes the latent vector extracted from this process for efficient place recognition tasks. This approach not only achieves comparable place recognition results but also maintains a compact representation, suitable for sharing among robots to reconstruct their collective maps. The evaluation of RecNet encompasses an array of metrics, including place recognition performance, the structural similarity of the reconstructed point clouds, and the bandwidth transmission advantages, derived from sharing only the latent vectors. Our proposed approach is assessed using both a publicly available dataset and field experiments, confirming its efficacy and potential for real-world applications.</p>
+                            </div>
+                        </details>
+                    </li>
+
+                    <li class="card pub" data-topic="navigation" data-first="false">
+                        <div class="pub-meta"><span class="venue">ICRA 2024</span><span class="topic">Exploration &amp; Mapping</span></div>
+                        <h3><a href="https://ieeexplore.ieee.org/abstract/document/10610939" target="_blank" rel="noopener">STAGE: Scalable and Traversability-Aware Graph based Exploration Planner for Dynamically Varying Environments<i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></h3>
+                        <p class="authors">A. Patel, <strong>M.A.V. Saucedo</strong>, C. Kanellakis, G. Nikolakopoulos</p>
+                        <p class="pub-extra"><a href="https://arxiv.org/abs/2402.02566" target="_blank" rel="noopener">arXiv <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></p>
+                        <details>
+                            <summary><i class="fas fa-chevron-right" aria-hidden="true"></i>Abstract &amp; figure</summary>
+                            <div class="pub-body">
+                                <div class="pub-media">
+                                    <a href="images/papers/stage.webp" target="_blank" rel="noopener">
+                                        <img src="images/papers/stage.webp" alt="Spot legged robot exploring an underground corridor" loading="lazy">
+                                    </a>
+                                </div>
+                                <p>In this article, we propose a novel navigation framework that leverages a two layered graph representation of the environment for efficient large-scale exploration, while it integrates a novel uncertainty awareness scheme to handle dynamic scene changes in previously explored areas. The framework is structured around a novel goal oriented graph representation, that consists of, i) the local sub-graph and ii) the global graph layer respectively. The local sub-graphs encode local volumetric gain locations as frontiers, based on the direct pointcloud visibility, allowing fast graph building and path planning. Additionally, the global graph is build in an efficient way, using node-edge information exchange only on overlapping regions of sequential sub-graphs. Different from the state-of-the-art graph based exploration methods, the proposed approach efficiently re-uses sub-graphs built in previous iterations to construct the global navigation layer. Another merit of the proposed scheme is the ability to handle scene changes (e.g. blocked pathways), adaptively updating the obstructed part of the global graph from traversable to not-traversable. This operation involved oriented sample space of a path segment in the global graph layer, while removing the respective edges from connected nodes of the global graph in cases of obstructions. As such, the exploration behavior is directing the robot to follow another route in the global re-positioning phase through path-way updates in the global graph. Finally, we showcase the performance of the method both in simulation runs as well as deployed in real-world scene involving a legged robot carrying camera and lidar sensor.</p>
+                            </div>
+                        </details>
+                    </li>
+
+                    <li class="card pub" data-topic="" data-first="true">
+                        <div class="pub-meta"><span class="venue">Licentiate Thesis 2024</span><span class="topic">Luleå University of Technology</span></div>
+                        <h3><a href="https://ltu.diva-portal.org/smash/record.jsf?pid=diva2%3A1855854" target="_blank" rel="noopener">Towards Human-inspired Perception in Robotic Systems by Leveraging Computational Methods for Semantic Understanding<i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></h3>
+                        <p class="authors"><strong>M.A.V. Saucedo</strong></p>
+                        <details>
+                            <summary><i class="fas fa-chevron-right" aria-hidden="true"></i>Abstract &amp; figure</summary>
+                            <div class="pub-body">
+                                <div class="pub-media">
+                                    <a href="images/papers/licentiate-thesis.webp" target="_blank" rel="noopener">
+                                        <img src="images/papers/licentiate-thesis.webp" alt="Belief Scene Graph built with the Spot legged robot in an indoor office environment, with photos of the robot and the three rooms" loading="lazy">
+                                    </a>
+                                </div>
+                                <p>This thesis presents a recollection of developments and results towards the research of human-like semantic understanding of the environment for robotics systems. Achieving a level of understanding in robots comparable to humans has proven to be a significant challenge in robotics, although modern sensors like stereo cameras and neuromorphic cameras enable robots to perceive the world in a manner akin to human senses, extracting and interpreting semantic information proves to be significantly inefficient by comparison. This thesis explores different aspects of the machine vision field to level computational methods in order to address real-life challenges for the task of semantic scene understanding in both everyday environments as well as challenging unstructured environments. The works included in this thesis present key contributions towards three main research directions. The first direction establishes novel perception algorithms for object detection and localization, aimed at real-life deployments in onboard mobile devices for unstructured environments. Along this direction, the contributions focus on the development of robust detection pipelines as well as fusion strategies for different sensor modalities including stereo cameras, neuromorphic cameras, and LiDARs. The second research direction establishes a computational method for levering semantic information into meaningful knowledge representations to enable human-inspired behaviors for the task of traversability estimation for reactive navigation. The contribution presents a novel decay function for traversability soft image generation based on exponential decay, by fusing semantic and geometric information to obtain density images that represent the pixelwise traversability of the scene. Additionally, it presents a novel Encoder-Decoder lightweight network architecture for coarse semantic segmentation of terrain, integrated with a memory module based on a dynamic certainty filter. Finally, the third research direction establishes the novel concept of Belief Scene Graphs, which are utility-driven extensions of partial 3D scene graphs, that enable efficient high-level task planning with partial information. The research thus presents an approach to meaningfully incorporate unobserved objects as nodes into an incomplete 3D scene graph using the proposed method Computation of Expectation based on Correlation Information (CECI), to reasonably approximate the probability distribution of the scene by learning histograms from available training data. Extensive simulations and real-life experimental setups support the results and assumptions presented in this work.</p>
+                            </div>
+                        </details>
+                    </li>
+                </ol>
+            </div>
+
+            <!-- 2023 -->
+            <div class="year-group">
+                <div class="year">2023</div>
+                <ol class="pubs">
+                    <li class="card pub" data-topic="traversability" data-first="true">
+                        <div class="pub-meta"><span class="venue">ROBIO 2023</span><span class="topic">Traversability</span></div>
+                        <h3><a href="https://ieeexplore.ieee.org/abstract/document/10354930" target="_blank" rel="noopener">Memory Enabled Segmentation of Terrain for Traversability based Reactive Navigation<i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></h3>
+                        <p class="authors"><strong>M.A.V. Saucedo</strong>, A. Patel, C. Kanellakis, G. Nikolakopoulos</p>
+                        <details>
+                            <summary><i class="fas fa-chevron-right" aria-hidden="true"></i>Abstract &amp; figure</summary>
+                            <div class="pub-body">
+                                <div class="pub-media">
+                                    <a href="images/three.webp" target="_blank" rel="noopener" class="light-figure">
+                                        <img src="images/three.webp" alt="Architecture diagram: memory-enabled semantic segmentation, surface normals, traversability decay function and reactive navigation" loading="lazy">
+                                    </a>
+                                </div>
+                                <p>This article presents a novel 2D traversability image estimation for local reactive navigation, that attributes the fusion of a novel Convolutional Neural Network (CNN) for coarse semantic segmentation on terrain roughness, with surface geometric normals. The proposed segmentation model consists of a U-Net based Encoder-Decoder architecture with a MobileNet V3 Large backbone for real-time performance. At the bottom layer, the bottleneck block commonly found in a U-Net has been enhanced with an Atrous Spatial Pyramid Pooling (ASPP) block. In addition, a SEResNet based decoder instead of the classical stacked convolution blocks of U-Net has been implemented, while a concatenation layer has been added at the output. Moreover, the development of a novel memory module to dynamically update the semantic segmentation image based on certainty heat maps is also shown. The efficacy of the proposed scheme has been evaluated in real-life environments such as indoors, outdoors and subterranean (SubT) environments on a Pioneer 3AT mobile robot.</p>
+                            </div>
+                        </details>
+                    </li>
+
+                    <li class="card pub" data-topic="vision" data-first="true">
+                        <div class="pub-meta"><span class="venue">MED 2023</span><span class="topic">Computer Vision</span></div>
+                        <h3><a href="https://ieeexplore.ieee.org/abstract/document/10185912" target="_blank" rel="noopener">MSL3D: Pointcloud-based Muck Pile Segmentation and Localization in Unknown SubT Environments<i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></h3>
+                        <p class="authors"><strong>M.A.V. Saucedo</strong>, C. Kanellakis, G. Nikolakopoulos</p>
+                        <details>
+                            <summary><i class="fas fa-chevron-right" aria-hidden="true"></i>Abstract &amp; figure</summary>
+                            <div class="pub-body">
+                                <div class="pub-media">
+                                    <a href="images/one.webp" target="_blank" rel="noopener">
+                                        <img src="images/one.webp" alt="MSL3D result: a UAV-built point cloud map of a tunnel with the muck pile proposal and segmented muck pile highlighted" loading="lazy">
+                                    </a>
+                                </div>
+                                <p>This article presents MSL3D, a novel framework for pointcloud-based muck pile Segmentation and Localization in unknown Sub-Terranean (Sub-T) environments. The proposed framework is capable of progressively segmenting the muck piles and extracting their location in a global constructed point cloud map, using the autonomy sensor payload of mining or robotic platforms. MSL3D is structured in a two layer novel architecture that relies on the geometric properties of muck piles in underground tunnels, where the first layer extracts a local Volume Of Interest (VOI) proposal area out of the registered point cloud and the second layer is refining the muck pile extraction of each VOI proposal in the global optimized point cloud map. The first layer of MSL3D is extracting local VOIs bounded in the look-ahead surroundings of the platform. More specifically, the ceiling, left and right walls as well as the ground are continuously segmented using progressive RANSAC, searching for inclination in the segmented ground area to keep as the next-best local VOI. Once a local VOI is extracted, it is transmitted to the second layer, where it is converted to the world frame coordinates. In the sequel, a morphological filter is applied, in order to segment ground and nonground points, followed by RANSAC once again to extract the remaining points corresponding to the right and left walls. In this approach, Euclidean clustering is utilized to keep the cluster with the majority of points, which is assumed to belong to the muck pile. The efficacy of the proposed novel scheme was successfully and experimentally validated in real and large scale SubT environments by utilizing a custom-made UAV.</p>
+                            </div>
+                        </details>
+                    </li>
+
+                    <li class="card pub" data-topic="vision" data-first="true">
+                        <div class="pub-meta"><span class="venue">IFAC 2023</span><span class="topic">Computer Vision</span></div>
+                        <h3><a href="https://www.sciencedirect.com/science/article/pii/S2405896323003427" target="_blank" rel="noopener">Event Camera and LiDAR based Human Tracking for Adverse Lighting Conditions in Subterranean Environments<i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></h3>
+                        <p class="authors"><strong>M.A.V. Saucedo</strong>, A. Patel, R. Sawlekar, A. Saradagi, C. Kanellakis, A.-A. Agha-Mohammadi, G. Nikolakopoulos</p>
+                        <p class="pub-extra"><a href="https://arxiv.org/abs/2304.08908" target="_blank" rel="noopener">arXiv <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></p>
+                        <details>
+                            <summary><i class="fas fa-chevron-right" aria-hidden="true"></i>Abstract &amp; video</summary>
+                            <div class="pub-body">
+                                <div class="pub-media">
+                                    <button class="yt" type="button" data-yt="kIJ61VyIVTM" aria-label="Play video: Event Camera and LiDAR based Human Tracking for Adverse Lighting Conditions in Subterranean Environments">
+                                        <img src="images/video/kIJ61VyIVTM.webp" alt="" loading="lazy">
+                                        <span class="play"><i class="fas fa-play" aria-hidden="true"></i></span>
+                                    </button>
+                                </div>
+                                <p>In this article, we propose a novel LiDAR and event camera fusion modality for subterranean (SubT) environments for fast and precise object and human detection in a wide variety of adverse lighting conditions, such as low or no light, high-contrast zones and in the presence of blinding light sources. In the proposed approach, information from the event camera and LiDAR are fused to localize a human or an object-of-interest in a robot&#x27;s local frame. The local detection is then transformed into the inertial frame and used to set references for a Nonlinear Model Predictive Controller (NMPC) for reactive tracking of humans or objects in SubT environments. The proposed novel fusion uses intensity filtering and K-means clustering on the LiDAR point cloud and frequency filtering and connectivity clustering on the events induced in an event camera by the returning LiDAR beams. The centroids of the clusters in the event camera and LiDAR streams are then paired to localize reflective markers present on safety vests and signs in SubT environments. The efficacy of the proposed scheme has been experimentally validated in a real SubT environment (a mine) with a Pioneer 3AT mobile robot. The experimental results show real-time performance for human detection and the NMPC-based controller allows for reactive tracking of a human or object of interest, even in complete darkness.</p>
+                            </div>
+                        </details>
+                    </li>
+                </ol>
+            </div>
+
+            <!-- 2021 -->
+            <div class="year-group">
+                <div class="year">2021</div>
+                <ol class="pubs">
+                    <li class="card pub" data-topic="navigation" data-first="true">
+                        <div class="pub-meta"><span class="venue">LARC 2021</span><span class="topic">Exploration &amp; Mapping</span></div>
+                        <h3><a href="https://link.springer.com/chapter/10.1007/978-3-030-90033-5_29" target="_blank" rel="noopener">Software Architecture Proposal for Navigation and Decisions of Autonomous Ground Vehicles in Controlled Environments with Unavoidable Collision Scenarios<i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></h3>
+                        <p class="authors"><strong>M.A. Valdes-Saucedo</strong>, R.Q. Fuentes-Aguilar, O. Carbajal-Espinosa, C.R. Vazquez</p>
+                        <details>
+                            <summary><i class="fas fa-chevron-right" aria-hidden="true"></i>Abstract</summary>
+                            <div class="pub-body no-media">
+                                <p>In recent years the ethic of autonomous vehicles has become one of the main topics of discussion in the field of autonomous driving. In this paper, an approach for the problem of the ethics of autonomous vehicles and a proposal solution are presented. In order to address this issue, software architecture is proposed. This architecture will be in charge of the navigation of the vehicle and obstacle avoidance, furthermore, it will provide the necessary information to make decisions in case of unavoidable collisions. Using a fuzzy logic implementation, the objective is to generate a set of outputs that allow a secondary system to take decisions in a case of an unavoidable collision. The results obtained were validated using statistical data. As a whole, the system shows a competent ability to determine the situation and generate the outputs.</p>
+                            </div>
+                        </details>
+                    </li>
+                </ol>
+            </div>
+
+            <a class="more-link" href="https://scholar.google.com/citations?user=spsQuzkAAAAJ" target="_blank" rel="noopener">
+                Full list and citations on Google Scholar <i class="fas fa-arrow-right" aria-hidden="true"></i>
+            </a>
+        </section>
+
+        <div class="two-col">
+            <!-- Education -->
+            <section class="section" id="education">
+                <div class="section-head">
+                    <h2 class="section-title"><i class="fas fa-graduation-cap" aria-hidden="true"></i>Education</h2>
+                </div>
+                <div class="card">
+                    <ol class="timeline">
+                        <li>
+                            <div class="logo"><img src="images/ltu_logo.png" alt="Luleå University of Technology logo" width="32" height="32"></div>
+                            <h3>PhD in Robotics &amp; AI</h3>
+                            <div class="where"><span>Luleå University of Technology</span><span class="when">Jun 2022 – Present</span></div>
+                            <p class="thesis"><strong>Licentiate thesis (2024):</strong> <a href="https://ltu.diva-portal.org/smash/record.jsf?pid=diva2%3A1855854" target="_blank" rel="noopener">Towards human-inspired perception in robotic systems by leveraging computational methods for semantic understanding</a>.</p>
+                        </li>
+                        <li>
+                            <div class="logo"><img src="images/tec_logo.png" alt="Tecnológico de Monterrey logo" width="32" height="32"></div>
+                            <h3>MSc in Engineering Science</h3>
+                            <div class="where"><span>Tecnológico de Monterrey</span><span class="when">Sep 2018 – Dec 2020</span></div>
+                            <p class="thesis"><strong>Thesis:</strong> Software architecture proposal for navigation and decisions of autonomous ground vehicles in controlled environments with unavoidable collision scenarios.</p>
+                        </li>
+                        <li>
+                            <div class="logo"><img src="images/tec_logo.png" alt="Tecnológico de Monterrey logo" width="32" height="32"></div>
+                            <h3>BSc in Mechatronics</h3>
+                            <div class="where"><span>Tecnológico de Monterrey</span><span class="when">Jun 2013 – Aug 2018</span></div>
+                        </li>
+                    </ol>
+                </div>
+            </section>
+
+            <!-- Skills -->
+            <section class="section" id="skills">
+                <div class="section-head">
+                    <h2 class="section-title"><i class="fas fa-code" aria-hidden="true"></i>Skills</h2>
+                </div>
+                <ul class="card skills">
+                    <li class="skill">
+                        <span class="skill-icon"><i class="fas fa-code" aria-hidden="true"></i></span>
+                        <div class="skill-info"><h3>Programming</h3><p>Python · C++</p></div>
+                        <span class="level">Advanced</span>
+                    </li>
+                    <li class="skill">
+                        <span class="skill-icon"><i class="fas fa-brain" aria-hidden="true"></i></span>
+                        <div class="skill-info"><h3>Machine Learning</h3><p>PyTorch · PyTorch Geometric</p></div>
+                        <span class="level">Advanced</span>
+                    </li>
+                    <li class="skill">
+                        <span class="skill-icon"><i class="fas fa-robot" aria-hidden="true"></i></span>
+                        <div class="skill-info"><h3>Robotics Frameworks</h3><p>ROS · ROS 2</p></div>
+                        <span class="level">Advanced</span>
+                    </li>
+                    <li class="skill">
+                        <span class="skill-icon"><i class="fas fa-eye" aria-hidden="true"></i></span>
+                        <div class="skill-info"><h3>Computer Vision</h3><p>OpenCV · Open3D</p></div>
+                        <span class="level">Advanced</span>
+                    </li>
+                    <li class="skill">
+                        <span class="skill-icon"><i class="fas fa-cube" aria-hidden="true"></i></span>
+                        <div class="skill-info"><h3>Simulation</h3><p>Gazebo</p></div>
+                        <span class="level">Intermediate</span>
+                    </li>
+                    <li class="skill">
+                        <span class="skill-icon"><i class="fas fa-arrows-rotate" aria-hidden="true"></i></span>
+                        <div class="skill-info"><h3>Reinforcement Learning</h3><p>Isaac Sim · Isaac Lab</p></div>
+                        <span class="level">Basic</span>
+                    </li>
+                </ul>
+            </section>
         </div>
     </main>
 
-    <!-- Publication Modals -->
-    <!-- Computer Vision Publications -->
-    <div id="adaptive-human-robot" class="publication-modal">
-        <div class="publication-content">
-            <div class="publication-header">
-                <h2 class="text-gray-800 text-2xl font-bold">Computer Vision Publications</h2>
-                <span class="close-btn" onclick="closePublications('adaptive-human-robot')">&times;</span>
-            </div>
-            <div class="publication-body">
-                <div class="publication-item">
-                    <div class="publication-media">
-                        <iframe src="https://www.youtube.com/embed/kIJ61VyIVTM?autoplay=1&mute=1&loop=1&controls=0&playlist=kIJ61VyIVTM" frameborder="0" allowfullscreen></iframe>
-                    </div>
-                    <div class="publication-info">
-                        <div class="border-l-4 border-teal-500 pl-4">
-                            <h3 class="text-gray-800 text-xl font-bold mb-2">Event Camera and LiDAR based Human Tracking for Adverse Lighting Conditions in Subterranean Environments</h3>
-                            <p class="text-gray-600 mb-4">IFAC 2023</p>
-                        </div>
-                        <div>
-                            <p class="justify text-gray-700 mb-4">
-                                In this article, we propose a novel LiDAR and event camera fusion modality for subterranean (SubT) environments for fast and precise object and human detection in a wide variety of adverse lighting conditions, such as low or no light, high-contrast zones and in the presence of blinding light sources. In the proposed approach, information from the event camera and LiDAR are fused to localize a human or an object-of-interest in a robot's local frame. The local detection is then transformed into the inertial frame and used to set references for a Nonlinear Model Predictive Controller (NMPC) for reactive tracking of humans or objects in SubT environments. The proposed novel fusion uses intensity filtering and K-means clustering on the LiDAR point cloud and frequency filtering and connectivity clustering on the events induced in an event camera by the returning LiDAR beams. The centroids of the clusters in the event camera and LiDAR streams are then paired to localize reflective markers present on safety vests and signs in SubT environments. The efficacy of the proposed scheme has been experimentally validated in a real SubT environment (a mine) with a Pioneer 3AT mobile robot. The experimental results show real-time performance for human detection and the NMPC-based controller allows for reactive tracking of a human or object of interest, even in complete darkness.                        
-                            </p>
-                        </div>
-                        <a href="https://www.sciencedirect.com/science/article/pii/S2405896323003427" target="_blank" class="inline-block bg-teal-500 text-gray-800 px-4 py-2 rounded hover:bg-teal-600 transition">View Publication</a>
-                    </div>
-                </div>
-                <div class="publication-item">
-                    <div class="publication-media">
-                        <img src="images/one.png" alt="Human-Robot Interaction">
-                    </div>
-                    <div class="publication-info">
-                        <div class="border-l-4 border-teal-500 pl-4">
-                            <h3 class="text-gray-800 text-xl font-bold mb-2">MSL3D: Pointcloud-based muck pile Segmentation and Localization in Unknown SubT Environments</h3>
-                            <p class="text-gray-600 mb-4">MED 2023</p>
-                        </div>
-                        <div>
-                            <p class="justify text-gray-700 mb-4">
-                                This article presents MSL3D, a novel framework for pointcloud-based muck pile Segmentation and Localization in unknown Sub-Terranean (Sub-T) environments. The proposed framework is capable of progressively segmenting the muck piles and extracting their location in a global constructed point cloud map, using the autonomy sensor payload of mining or robotic platforms. MSL3D is structured in a two layer novel architecture that relies on the geometric properties of muck piles in underground tunnels, where the first layer extracts a local Volume Of Interest (VOI) proposal area out of the registered point cloud and the second layer is refining the muck pile extraction of each VOI proposal in the global optimized point cloud map. The first layer of MSL3D is extracting local VOIs bounded in the look-ahead surroundings of the platform. More specifically, the ceiling, left and right walls as well as the ground are continuously segmented using progessive RANSAC, searching for inclination in the segmented ground area to keep as the next-best local VOI. Once a local VOI is extracted, it is transmitted to the second layer, where it is converted to the world frame coordinates. In the sequel, a morphological filter is applied, in order to segment ground and nonground points, followed by RANSAC once again to extract the remaining points corresponding to the right and left walls. In this approach, Euclidean clustering is utilized to keep the cluster with the majority of points, which is assumed to belong to the muck pile. The efficacy of the proposed novel scheme was successfully and experimentally validated in real and large scale SubT environments by utilizing a custom-made UAV.                        
-                            </p>
-                        </div>
-                        <a href="https://ieeexplore.ieee.org/abstract/document/10185912" target="_blank" class="inline-block bg-teal-500 text-gray-800 px-4 py-2 rounded hover:bg-teal-600 transition">View Publication</a>
-                    </div>
-                </div>
-                <div class="publication-item">
-                    <div class="publication-media">
-                        <img src="images/two.png" alt="Human-Robot Interaction">
-                    </div>
-                    <div class="publication-info">
-                        <div class="border-l-4 border-teal-500 pl-4">
-                            <h3 class="text-gray-800 text-xl font-bold mb-2">BOX3D: Lightweight Camera-LiDAR Fusion for 3D Object Detection and Localization</h3>
-                            <p class="text-gray-600 mb-4">MED 2024</p>
-                        </div>
-                        <div>
-                            <p class="justify text-gray-700 mb-4">
-                                Object detection and global localization play a crucial role in robotics, spanning across a great spectrum of applications from autonomous cars to multi-layered 3D Scene Graphs for semantic scene understanding. This article proposes BOX3D, a novel multi-modal and lightweight scheme for localizing objects of interest by fusing the information from RGB camera and 3D LiDAR. BOX3D is structured around a three-layered architecture, building up from the local perception of the incoming sequential sensor data to the global perception refinement that covers for outliers and the general consistency of each object's observation. More specifically, the first layer handles the low-level fusion of camera and LiDAR data for initial 3D bounding box extraction. The second layer converts each LiDAR's scan 3D bounding boxes to the world coordinate frame and applies a spatial pairing and merging mechanism to maintain the uniqueness of objects observed from different viewpoints. Finally, BOX3D integrates the third layer that supervises the consistency of the results on the global map iteratively, using a point-to-voxel comparison for identifying all points in the global map that belong to the object. Benchmarking results of the proposed novel architecture are showcased in multiple experimental trials on public state-of-the-art large-scale dataset of urban environments.                        
-                            </p>
-                        </div>
-                        <a href="https://ieeexplore.ieee.org/abstract/document/10566236" target="_blank" class="inline-block bg-teal-500 text-gray-800 px-4 py-2 rounded hover:bg-teal-600 transition">View Publication</a>
-                    </div>
-                </div>
-                <div class="publication-item">
-                    <div class="publication-media">
-                        <iframe src="https://www.youtube.com/embed/Zh13OObp15Q?autoplay=1&mute=1&loop=1&controls=0&playlist=Zh13OObp15Q" frameborder="0" allowfullscreen></iframe>
-                    </div>
-                    <div class="publication-info">
-                        <div class="border-l-4 border-teal-500 pl-4">
-                            <h3 class="text-gray-800 text-xl font-bold mb-2">TFMarker: A Tangible Fiducial Pattern for Enabling Camera-assisted Guided Landing in SubT Environments</h3>
-                            <p class="text-gray-600 mb-4">ICCAS 2024</p>
-                        </div>
-                        <div>
-                            <p class="justify text-gray-700 mb-4">
-                                Visual servoing plays a crucial role in robotics, spanning across a great spectrum of applications from autonomous cars to aerial manipulation. This article proposes TFMarker, a novel tangible fiducial pattern for enabling camera-assisted guided landing of UAVs by using the visual features from color markers as the main source of information. TFMarker is structured around a 4-point fiducial marker, allowing for accurate, precise, and consistent pose estimation in different environments and lighting conditions, while also offering resilience to motion blur. The presented detection framework is based on a three-step architecture, where the first step uses Gaussian and color filtering in addition to morphological operation in order to generate a robust detection of the markers. The second step uses the Gift Wrapping Algorithm, to organize the same-color markers based on their relative positioning with respect to the off-color marker. Finally, the Perspective-n-Point optimization problem is solved in order to extract the pose (i.e. position and orientation) of the proposed pattern with respect to the vision sensor. The efficacy of the proposed scheme has been extensively validated in indoor and SubT environments for the task of autonomous landing using a custom-made UAV. The experimental results showcase the performance of the proposed method, which presents a better detection rate in both environments while retaining similar accuracy and precision to the baseline approach.                        
-                            </p>
-                        </div>
-                        <a href="https://ieeexplore.ieee.org/abstract/document/10773374" target="_blank" class="inline-block bg-teal-500 text-gray-800 px-4 py-2 rounded hover:bg-teal-600 transition">View Publication</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Object Recognition Publications -->
-    <div id="object-recognition" class="publication-modal">
-        <div class="publication-content">
-            <div class="publication-header">
-                <h2 class="text-gray-800 text-2xl font-bold">Traversability Estimation</h2>
-                <span class="close-btn" onclick="closePublications('object-recognition')">&times;</span>
-            </div>
-            <div class="publication-body">
-                <div class="publication-item">
-                    <div class="publication-media">
-                        <img src="images/three.png" alt="3D Object Recognition">
-                    </div>
-                    <div class="publication-info">
-                        <div class="border-l-4 border-teal-500 pl-4">
-                            <h3 class="text-gray-800 text-xl font-bold mb-2">Memory Enabled Segmentation of Terrain for Traversability based Reactive Navigation</h3>
-                            <p class="text-gray-600 mb-4">ROBIO 2023</p>
-                        </div>
-                        <div>
-                            <p class="justify text-gray-700 mb-4">
-                                This article presents a novel 2D traversability image estimation for local reactive navigation, that attributes the fusion of a novel Convolutional Neural Network (CNN) for coarse semantic segmentation on terrain roughness, with surface geometric normals. The proposed segmentation model consists of a U-Net based Encoder-Decoder architecture with a MobileNet V3 Large backbone for real-time performance. At the bottom layer, the bottleneck block commonly found in a U-Net has been enhanced with an Atrous Spatial Pyramid Pooling (ASPP) block. In addition, a SEResNet based decoder instead of the classical stacked convolution blocks of U-Net has been implemented, while a concatenation layer has been added at the output. Moreover, the development of a novel memory module to dynamically update the semantic segmentation image based on certainty heat maps is also shown. The efficacy of the proposed scheme has been evaluated in real-life environments such as indoors, outdoors and subterranean (SubT) environments on a Pioneer 3AT mobile robot.                        
-                            </p>
-                        </div>
-                        <a href="https://ieeexplore.ieee.org/abstract/document/10354930" target="_blank" class="inline-block bg-teal-500 text-gray-800 px-4 py-2 rounded hover:bg-teal-600 transition">View Publication</a>
-                    </div>
-                </div>
-                <div class="publication-item">
-                    <div class="publication-media">
-                        <iframe src="https://www.youtube.com/embed/jSMMqlYomTg?autoplay=1&mute=1&loop=1&controls=0&playlist=jSMMqlYomTg" frameborder="0" allowfullscreen></iframe>
-                    </div>
-                    <div class="publication-info">
-                        <div class="border-l-4 border-teal-500 pl-4">
-                            <h3 class="text-gray-800 text-xl font-bold mb-2">EAT: Environment Agnostic Traversability for reactive navigation</h3>
-                            <p class="text-gray-600 mb-4">Expert Systems with Applications 2024</p>
-                        </div>
-                        <div>
-                            <p class="justify text-gray-700 mb-4">
-                                This work presents EAT (Environment Agnostic Traversability for Reactive Navigation) a novel framework for traversability estimation in indoor, outdoor, subterranean (SubT) and other unstructured environments. The architecture provides updates on traversable regions online during the mission, adapts to varying environments, while being robust to noisy semantic image segmentation. The proposed framework considers terrain prioritization based on a novel decay exponential function to fuse the semantic information and geometric features extracted from RGB-D images to obtain the traversability of the scene. Moreover, EAT introduces an obstacle inflation mechanism on the traversability image, based on mean-window weighting module, allowing to adapt the proximity to untraversable regions. The overall architecture uses two LRASPP MobileNet V3 large Convolutional Neural Networks (CNN) for semantic segmentation over RGB images, where the first one classifies the terrain types and the second one classifies see-through obstacles in the scene. Additionally, the geometric features profile the underlying surface properties of the local scene, extracting normals from depth images. The proposed scheme was integrated with a control architecture in reactive navigation scenarios and was experimentally validated in indoor and outdoor environments as well as in subterranean environments with a Pioneer 3AT mobile robot.                        
-                            </p>
-                        </div>
-                        <a href="https://www.sciencedirect.com/science/article/pii/S0957417423034218" target="_blank" class="inline-block bg-teal-500 text-gray-800 px-4 py-2 rounded hover:bg-teal-600 transition">View Publication</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Semantic Scene Understanding -->
-    <div id="tactile-manipulation" class="publication-modal">
-        <div class="publication-content">
-            <div class="publication-header">
-                <h2 class="text-gray-800 text-2xl font-bold">Semantic Scene Understanding</h2>
-                <span class="close-btn" onclick="closePublications('tactile-manipulation')">&times;</span>
-            </div>
-            <div class="publication-body">
-                <div class="publication-item">
-                    <div class="publication-media">
-                        <iframe src="https://www.youtube.com/embed/hsGlSCa12iY?autoplay=1&mute=1&loop=1&controls=0&playlist=hsGlSCa12iY" frameborder="0" allowfullscreen></iframe>
-                    </div>
-                    <div class="publication-info">
-                        <div class="border-l-4 border-teal-500 pl-4">
-                            <h3 class="text-gray-800 text-xl font-bold mb-2">Belief Scene Graphs: Expanding Partial Scenes with Objects through Computation of Expectation</h3>
-                            <p class="text-gray-600 mb-4">ICRA 2024</p>
-                        </div>
-                        <div>
-                            <p class="justify text-gray-700 mb-4">
-                                In this article, we propose the novel concept of Belief Scene Graphs, which are utility-driven extensions of partial 3D scene graphs, that enable efficient high-level task planning with partial information. We propose a graph-based learning methodology for the computation of belief (also referred to as expectation) on any given 3D scene graph, which is then used to strategically add new nodes (referred to as blind nodes) that are relevant to a robotic mission. We propose the method of Computation of Expectation based on Correlation Information (CECI), to reasonably approximate real Belief/Expectation, by learning histograms from available training data. A novel Graph Convolutional Neural Network (GCN) model is developed, to learn CECI from a repository of 3D scene graphs. As no database of 3D scene graphs exists for the training of the novel CECI model, we present a novel methodology for generating a 3D scene graph dataset based on semantically annotated real-life 3D spaces. The generated dataset is then utilized to train the proposed CECI model and for extensive validation of the proposed method. We establish the novel concept of Belief Scene Graphs (BSG), as a core component to integrate expectations into abstract representations. This new concept is an evolution of the classical 3D scene graph concept and aims to enable high-level reasoning for task planning and optimization of a variety of robotics missions. The efficacy of the overall framework has been evaluated in an object search scenario, and has also been tested in a real-life experiment to emulate human common sense of unseen-objects.                        
-                            </p>
-                        </div>
-                        <a href="https://ieeexplore.ieee.org/abstract/document/10611352" target="_blank" class="inline-block bg-teal-500 text-gray-800 px-4 py-2 rounded hover:bg-teal-600 transition">View Publication</a>
-                    </div>
-                </div>
-                <div class="publication-item">
-                    <div class="publication-media">
-                        <iframe src="https://www.youtube.com/embed/BDCMVx2GiQE?autoplay=1&mute=1&loop=1&controls=0&playlist=BDCMVx2GiQE" frameborder="0" allowfullscreen></iframe>
-                    </div>
-                    <div class="publication-info">
-                        <div class="border-l-4 border-teal-500 pl-4">
-                            <h3 class="text-gray-800 text-xl font-bold mb-2">Leveraging Computation of Expectation Models for Commonsense Affordance Estimation on 3D Scene Graphs</h3>
-                            <p class="text-gray-600 mb-4">IROS 2024</p>
-                        </div>
-                        <div>
-                            <p class="justify text-gray-700 mb-4">
-                                This article studies the commonsense object affordance concept for enabling close-to-human task planning and task optimization of embodied robotic agents in urban environments. The focus of the object affordance is on reasoning how to effectively identify object's inherent utility during the task execution, which in this work is enabled through the analysis of contextual relations of sparse information of 3D scene graphs. The proposed framework develops a Correlation Information (CECI) model to learn probability distributions using a Graph Convolutional Network, allowing to extract the commonsense affordance for individual members of a semantic class. The overall framework was experimentally validated in a real-world indoor environment, showcasing the ability of the method to level with human commonsense.                        
-                            </p>
-                        </div>
-                        <a href="https://ieeexplore.ieee.org/abstract/document/10802560" target="_blank" class="inline-block bg-teal-500 text-gray-800 px-4 py-2 rounded hover:bg-teal-600 transition">View Publication</a>
-                    </div>
-                </div>
-                <div class="publication-item">
-                    <div class="publication-media">
-                        <iframe src="https://www.youtube.com/embed/f0tqtPVFZ2A?autoplay=1&mute=1&loop=1&controls=0&playlist=f0tqtPVFZ2A" frameborder="0" allowfullscreen></iframe>
-                    </div>
-                    <div class="publication-info">
-                        <div class="border-l-4 border-teal-500 pl-4">
-                            <h3 class="text-gray-800 text-xl font-bold mb-2">Estimating Commonsense Scene Composition on Belief Scene Graphs</h3>
-                            <p class="text-gray-600 mb-4">ICRA 2025</p>
-                        </div>
-                        <div>
-                            <p class="justify text-gray-700 mb-4">
-                                This work establishes the concept of commonsense scene composition, with a focus on extending Belief Scene Graphs by estimating the spatial distribution of unseen objects. Specifically, the commonsense scene composition capability refers to the understanding of the spatial relationships among related objects in the scene, which in this article is modeled as a joint probability distribution for all possible locations of the semantic object class. The proposed framework includes two variants of a Correlation Information (CECI) model for learning probability distributions: (i) a baseline approach based on a Graph Convolutional Network, and (ii) a neuro-symbolic extension that integrates a spatial ontology based on Large Language Models (LLMs). Furthermore, this article provides a detailed description of the dataset generation process for such tasks. Finally, the framework has been validated through multiple runs on simulated data, as well as in a real-world indoor environment, demonstrating its ability to spatially interpret scenes across different room types.                         
-                            </p>
-                        </div>
-                        <a href="https://arxiv.org/abs/2505.02405" target="_blank" class="inline-block bg-teal-500 text-gray-800 px-4 py-2 rounded hover:bg-teal-600 transition">View Publication</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Locomotion Control Publications -->
-    <div id="locomotion-control" class="publication-modal">
-        <div class="publication-content">
-            <div class="publication-header">
-                <h2 class="text-gray-800 text-2xl font-bold">3D Scene Graphs</h2>
-                <span class="close-btn" onclick="closePublications('locomotion-control')">&times;</span>
-            </div>
-            <div class="publication-body">
-                <div class="publication-item">
-                    <div class="publication-media">
-                        <iframe src="https://www.youtube.com/embed/aae73HyCE_A?autoplay=1&mute=1&loop=1&controls=0&playlist=aae73HyCE_A" frameborder="0" allowfullscreen></iframe>
-                    </div>
-                    <div class="publication-info">
-                        <div class="border-l-4 border-teal-500 pl-4">
-                            <h3 class="text-gray-800 text-xl font-bold mb-2">From Entities to Areas: A Semantically Driven Clustering for Scene-Agnostic Area Delimitation on 3D Scene Graphs</h3>
-                            <p class="text-gray-600 mb-4">IROS 2025</p>
-                        </div>
-                        <div>
-                            <p class="justify text-gray-700 mb-4">
-                                UNDER REVISION.
-                            </p>
-                        </div>
-                        <a href="#" target="_blank" class="inline-block bg-teal-500 text-gray-800 px-4 py-2 rounded hover:bg-teal-600 transition">View Publication</a>
-                    </div>
-                </div>
-                <!-- <div class="publication-item">
-                    <div class="publication-media">
-                        <img src="humanoid-robot.jpg" alt="Humanoid Robot">
-                    </div>
-                    <div class="publication-info">
-                        <h3 class="text-gray-800 text-xl font-bold mb-2">Learning-Based Recovery Strategies for Humanoid Robots</h3>
-                        <p class="text-gray-600 mb-4">Science Robotics 2019</p>
-                        <p class="text-gray-700 mb-4">
-                            We present a learning-based approach for humanoid robots to recover from slips and pushes. Using deep reinforcement learning, our system learns recovery strategies that are 78% more effective than traditional control methods, enabling robots to maintain balance in challenging conditions.
-                        </p>
-                        <a href="#" class="inline-block bg-teal-500 text-white px-4 py-2 rounded hover:bg-teal-600 transition">View Publication</a>
-                    </div>
-                </div> -->
-            </div>
-        </div>
-    </div>
-
-    <!-- Footer -->
-    <footer class="bg-gray-100 py-8">
-        <div class="container mx-auto px-6 text-center">
-            <p class="text-gray-600">© 2025 Mario Alberto Valdes Saucedo - PhD Student</p>
+    <footer>
+        <div class="container footer-inner">
+            <p>© <span id="year">2026</span> Mario Alberto Valdes Saucedo</p>
+            <p class="credit">Background: wall of a stope in the Soudan Mine, Minnesota, by <a href="https://commons.wikimedia.org/wiki/File:Specularite_(Soudan_Iron-Formation,_Neoarchean,_~2.69_Ga;_wall_of_stope_at_the_27th_level_of_the_Soudan_Mine,_Soudan,_Minnesota,_USA)_3_(18844712909).jpg" target="_blank" rel="noopener">James St. John</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a> (converted to grayscale)</p>
+            <p><a href="#top">Back to top ↑</a></p>
         </div>
     </footer>
 
     <script>
-        // Dark mode toggle functionality
-        const darkModeToggle = document.getElementById('darkModeToggle');
-        const body = document.body;
-        
-        darkModeToggle.addEventListener('click', () => {
-            body.classList.toggle('dark-mode');
-            
-            if (body.classList.contains('dark-mode')) {
-                darkModeToggle.innerHTML = '<i class="fas fa-sun"></i>';
-                darkModeToggle.classList.add('bg-gray-800', 'text-white');
-                darkModeToggle.classList.remove('bg-white', 'text-gray-800');
-            } else {
-                darkModeToggle.innerHTML = '<i class="fas fa-moon"></i>';
-                darkModeToggle.classList.add('bg-white', 'text-gray-800');
-                darkModeToggle.classList.remove('bg-gray-800', 'text-white');
+        // ----- Transparent nav while it floats over the hero -----
+        (() => {
+            const hero = document.querySelector('.hero');
+            const nav = document.querySelector('.nav');
+            if (hero && nav) {
+                const onScroll = () => nav.classList.toggle('on-hero', window.scrollY < hero.offsetHeight - 80);
+                window.addEventListener('scroll', onScroll, { passive: true });
+                onScroll();
             }
+        })();
+
+        // ----- Theme toggle (follows the OS setting until the visitor picks one) -----
+        const root = document.documentElement;
+        const themeToggle = document.getElementById('themeToggle');
+        const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+
+        function isDark() {
+            return root.dataset.theme ? root.dataset.theme === 'dark' : systemDark.matches;
+        }
+
+        function syncToggleIcon() {
+            const dark = isDark();
+            themeToggle.innerHTML = `<i class="fas fa-${dark ? 'sun' : 'moon'}" aria-hidden="true"></i>`;
+            themeToggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            root.dataset.theme = isDark() ? 'light' : 'dark';
+            try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+            syncToggleIcon();
         });
-        
-        // Smooth scrolling for anchor links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                
-                document.querySelector(this.getAttribute('href')).scrollIntoView({
-                    behavior: 'smooth'
-                });
+        systemDark.addEventListener('change', syncToggleIcon);
+        syncToggleIcon();
+
+        // ----- YouTube: swap the thumbnail for the real player only when clicked -----
+        document.querySelectorAll('button.yt').forEach(button => {
+            button.addEventListener('click', () => {
+                const iframe = document.createElement('iframe');
+                iframe.src = `https://www.youtube-nocookie.com/embed/${button.dataset.yt}?autoplay=1&rel=0`;
+                iframe.title = button.getAttribute('aria-label').replace('Play video: ', '');
+                iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+                iframe.allowFullscreen = true;
+
+                const player = document.createElement('div');
+                player.className = 'yt';
+                player.appendChild(iframe);
+                button.replaceWith(player);
+            }, { once: true });
+        });
+
+        // ----- Publication filters -----
+        // Each paper carries data-topic (space-separated keys) and data-first.
+        const topicFilters = document.querySelectorAll('.filter[data-filter]');
+        const firstOnlyButton = document.getElementById('firstOnly');
+        const pubs = [...document.querySelectorAll('.pub')];
+        const pubCount = document.getElementById('pubCount');
+        const filterState = { topic: 'all', firstOnly: false };
+
+        const topicsOf = pub => pub.dataset.topic.split(' ').filter(Boolean);
+        const plural = n => `${n} paper${n === 1 ? '' : 's'}`;
+
+        function applyFilters() {
+            const { topic, firstOnly } = filterState;
+            topicFilters.forEach(f => f.setAttribute('aria-pressed', String(f.dataset.filter === topic)));
+            firstOnlyButton.setAttribute('aria-pressed', String(firstOnly));
+
+            let shown = 0;
+            pubs.forEach(pub => {
+                const match = (topic === 'all' || topicsOf(pub).includes(topic))
+                    && (!firstOnly || pub.dataset.first === 'true');
+                pub.hidden = !match;
+                if (match) shown++;
+            });
+            // Hide a whole year when none of its papers match
+            document.querySelectorAll('.year-group').forEach(group => {
+                group.hidden = !group.querySelector('.pub:not([hidden])');
+            });
+            pubCount.textContent = shown === pubs.length ? plural(shown) : `${shown} of ${pubs.length} papers`;
+        }
+
+        topicFilters.forEach(f => f.addEventListener('click', () => {
+            filterState.topic = f.dataset.filter;
+            applyFilters();
+        }));
+        firstOnlyButton.addEventListener('click', () => {
+            filterState.firstOnly = !filterState.firstOnly;
+            applyFilters();
+        });
+
+        // "N papers →" on a research card jumps to its filtered list
+        document.querySelectorAll('[data-show]').forEach(button => {
+            button.addEventListener('click', () => {
+                Object.assign(filterState, { topic: button.dataset.show, firstOnly: false });
+                applyFilters();
+                document.getElementById('publications').scrollIntoView();
             });
         });
 
-        // Publication modal functions
-        function openPublications(modalId) {
-            document.getElementById(modalId).style.display = 'block';
-            document.body.style.overflow = 'hidden';
-        }
+        // Paper counts and venue chips on the research cards come from the list, so they stay in sync
+        document.querySelectorAll('[data-show]').forEach(button => {
+            const matching = pubs.filter(pub => topicsOf(pub).includes(button.dataset.show));
+            button.textContent = `${plural(matching.length)} →`;
+            // One chip per venue, with a count when several papers share it, so the chips add up to the papers
+            const venueCounts = new Map();
+            matching.reverse().forEach(pub => {
+                const venue = pub.querySelector('.venue').textContent;
+                venueCounts.set(venue, (venueCounts.get(venue) || 0) + 1);
+            });
+            button.closest('.area-foot').querySelector('[data-venues]').innerHTML = [...venueCounts]
+                .map(([venue, n]) => `<span class="chip">${venue}${n > 1 ? ` ×${n}` : ''}</span>`).join('');
+        });
 
-        function closePublications(modalId) {
-            document.getElementById(modalId).style.display = 'none';
-            document.body.style.overflow = 'auto';
-        }
+        applyFilters();
 
-        // Close modal when clicking outside of it
-        window.onclick = function(event) {
-            if (event.target.classList.contains('publication-modal')) {
-                event.target.style.display = 'none';
-                document.body.style.overflow = 'auto';
-            }
-        }
+        // ----- Highlight the nav link of the section in view -----
+        const navLinks = document.querySelectorAll('.nav-links a');
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${entry.target.id}`));
+            });
+        }, { rootMargin: '-40% 0px -55% 0px' });
+        // Only sections with a menu link (Skills shares a row with About Me, so it has none)
+        navLinks.forEach(a => observer.observe(document.querySelector(a.getAttribute('href'))));
+
+        document.getElementById('year').textContent = new Date().getFullYear();
     </script>
+    <script type="importmap">
+        { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+                       "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+    </script>
+    <script src="hero3d/hero3d.js" defer></script>
 </body>
 </html>
