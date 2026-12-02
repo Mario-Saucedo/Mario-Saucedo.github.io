@@ -323,11 +323,24 @@
         .area p { color: var(--muted); font-size: 0.95rem; }
         .area-media { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 4px; }
         .area-media figure { margin: 0; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-        .area-media .yt, .area-media .shot { border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
+        .area-media .shot { border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
         .area-media .shot { display: block; aspect-ratio: 16 / 9; background: #000; }
         .area-media .shot img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
         .area-media .shot:hover img { transform: scale(1.03); }
-        .area-media .yt .play { width: 46px; height: 46px; font-size: 1.05rem; }
+        .area-media .shot video { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+        /* Video clips: overlay shows only while the cursor is over the clip */
+        .clip { position: relative; display: block; }
+        .clip-hint {
+            position: absolute; inset: auto 0 0 0; padding: 28px 12px 10px;
+            display: flex; align-items: center; gap: 8px;
+            color: #fff; font-size: 0.85rem; font-weight: 600;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
+            opacity: 0; transition: opacity 0.2s; pointer-events: none;
+        }
+        .clip-hint i { font-size: 1.1em; }
+        .clip-hint .fa-youtube { color: #ff3d3d; }
+        .clip:hover .clip-hint, .clip:focus-visible .clip-hint { opacity: 1; }
         .area-media figcaption { font-size: 0.8rem; color: var(--muted); line-height: 1.35; }
         .area-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; margin-top: auto; padding-top: 4px; }
         .area-foot .link-btn { flex-shrink: 0; margin-left: auto; }
@@ -373,21 +386,6 @@
         }
         .link-btn:hover { text-decoration: underline; }
 
-        /* Lightweight YouTube embed: shows a thumbnail, loads the player only on click */
-        .yt {
-            position: relative; display: block; width: 100%; aspect-ratio: 16 / 9;
-            padding: 0; border: 0; background: #000; cursor: pointer; overflow: hidden;
-        }
-        .yt img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s, opacity 0.3s; opacity: 0.92; }
-        .yt:hover img { transform: scale(1.03); opacity: 1; }
-        .yt .play {
-            position: absolute; inset: 0; margin: auto; width: 64px; height: 64px; border-radius: 50%;
-            background: rgba(255, 255, 255, 0.92); color: var(--brand);
-            display: grid; place-items: center; font-size: 1.4rem; padding-left: 4px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); transition: transform 0.2s;
-        }
-        .yt:hover .play { transform: scale(1.08); }
-        .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
         /* ---------- Publications ---------- */
         .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
@@ -440,7 +438,7 @@
         .pub-body p { color: var(--muted); font-size: 0.95rem; hyphens: auto; }
         .pub-media { border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
         .pub-media a { display: block; background: #000; }
-        .pub-media img { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; }
+        .pub-media img, .pub-media video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; }
         .pub-media .light-figure { background: #fff; }
         @media (max-width: 760px) { .pub-body { grid-template-columns: 1fr; } }
 
@@ -585,17 +583,15 @@
                         <p>Perception that keeps working when conditions are poor, such as darkness and glare underground. This includes event-camera and LiDAR fusion that tracks people in complete darkness, lightweight camera–LiDAR 3D object detection, muck pile segmentation from drone point clouds, fiducial markers for guided drone landing, and zero-shot detection of mineral deposits for multi-robot mining missions.</p>
                         <div class="area-media">
                             <figure>
-                                <button class="yt" type="button" data-yt="kIJ61VyIVTM" aria-label="Play video: Event camera and LiDAR human tracking">
+                                <a class="shot" href="https://www.youtube.com/watch?v=kIJ61VyIVTM" target="_blank" rel="noopener" aria-label="Watch the full video on YouTube: Event camera and LiDAR human tracking">
                                     <img src="images/video/kIJ61VyIVTM.webp" alt="" loading="lazy">
-                                    <span class="play"><i class="fas fa-play" aria-hidden="true"></i></span>
-                                </button>
+                                </a>
                                 <figcaption>Event + LiDAR human tracking · IFAC 2023</figcaption>
                             </figure>
                             <figure>
-                                <button class="yt" type="button" data-yt="Zh13OObp15Q" aria-label="Play video: TFMarker">
+                                <a class="shot" href="https://www.youtube.com/watch?v=Zh13OObp15Q" target="_blank" rel="noopener" aria-label="Watch the full video on YouTube: TFMarker">
                                     <img src="images/video/Zh13OObp15Q.webp" alt="" loading="lazy">
-                                    <span class="play"><i class="fas fa-play" aria-hidden="true"></i></span>
-                                </button>
+                                </a>
                                 <figcaption>TFMarker guided drone landing · ICCAS 2024</figcaption>
                             </figure>
                             <figure>
@@ -618,24 +614,21 @@
                         <p>Robots rarely see a whole scene at once. Belief Scene Graphs fill in the gaps: graph neural networks trained on 3D scene graphs estimate which unseen objects are likely present, where they probably are, and what each object can be used for, with an LLM-based spatial ontology adding commonsense. Validated in real indoor experiments, including on a legged robot.</p>
                         <div class="area-media">
                             <figure>
-                                <button class="yt" type="button" data-yt="hsGlSCa12iY" aria-label="Play video: Belief Scene Graphs">
-                                    <img src="images/video/hsGlSCa12iY.webp" alt="" loading="lazy">
-                                    <span class="play"><i class="fas fa-play" aria-hidden="true"></i></span>
-                                </button>
+                                <a class="shot" href="https://www.youtube.com/watch?v=hsGlSCa12iY" target="_blank" rel="noopener" aria-label="Watch the full video on YouTube: Belief Scene Graphs">
+                                    <video data-autoplay src="images/video/hsGlSCa12iY.mp4" poster="images/video/hsGlSCa12iY.webp" muted loop playsinline preload="none"></video>
+                                </a>
                                 <figcaption>Belief Scene Graphs · ICRA 2024</figcaption>
                             </figure>
                             <figure>
-                                <button class="yt" type="button" data-yt="f0tqtPVFZ2A" aria-label="Play video: Estimating Commonsense Scene Composition on Belief Scene Graphs">
-                                    <img src="images/video/f0tqtPVFZ2A.webp" alt="" loading="lazy">
-                                    <span class="play"><i class="fas fa-play" aria-hidden="true"></i></span>
-                                </button>
+                                <a class="shot" href="https://www.youtube.com/watch?v=f0tqtPVFZ2A" target="_blank" rel="noopener" aria-label="Watch the full video on YouTube: Estimating Commonsense Scene Composition on Belief Scene Graphs">
+                                    <video data-autoplay src="images/video/f0tqtPVFZ2A.mp4" poster="images/video/f0tqtPVFZ2A.webp" muted loop playsinline preload="none"></video>
+                                </a>
                                 <figcaption>Commonsense scene composition · ICRA 2025</figcaption>
                             </figure>
                             <figure>
-                                <button class="yt" type="button" data-yt="BDCMVx2GiQE" aria-label="Play video: Commonsense Affordance Estimation on 3D Scene Graphs">
+                                <a class="shot" href="https://www.youtube.com/watch?v=BDCMVx2GiQE" target="_blank" rel="noopener" aria-label="Watch the full video on YouTube: Commonsense Affordance Estimation on 3D Scene Graphs">
                                     <img src="images/video/BDCMVx2GiQE.webp" alt="" loading="lazy">
-                                    <span class="play"><i class="fas fa-play" aria-hidden="true"></i></span>
-                                </button>
+                                </a>
                                 <figcaption>Commonsense affordances · IROS 2024</figcaption>
                             </figure>
                         </div>
@@ -652,10 +645,9 @@
                         <p>3D scene graphs turn raw maps into a hierarchy of objects, areas and places that a robot can reason over. This work builds them in any environment, indoors or outdoors, by grouping objects into meaningful areas with label propagation, and makes them actionable: layered graphs that drive autonomous inspection missions and scalable path planning in changing scenes.</p>
                         <div class="area-media">
                             <figure>
-                                <button class="yt" type="button" data-yt="aae73HyCE_A" aria-label="Play video: From Entities to Areas">
-                                    <img src="images/video/aae73HyCE_A.webp" alt="" loading="lazy">
-                                    <span class="play"><i class="fas fa-play" aria-hidden="true"></i></span>
-                                </button>
+                                <a class="shot" href="https://www.youtube.com/watch?v=aae73HyCE_A" target="_blank" rel="noopener" aria-label="Watch the full video on YouTube: From Entities to Areas">
+                                    <video data-autoplay src="images/video/aae73HyCE_A.mp4" poster="images/video/aae73HyCE_A.webp" muted loop playsinline preload="none"></video>
+                                </a>
                                 <figcaption>From Entities to Areas · Mechatronics 2026</figcaption>
                             </figure>
                             <figure>
@@ -665,10 +657,10 @@
                                 <figcaption>Multi-robot mining missions · ICARCV 2026</figcaption>
                             </figure>
                             <figure>
-                                <a class="shot" href="images/papers/lsg-inspection.webp" target="_blank" rel="noopener">
-                                    <img src="images/papers/lsg-inspection.webp" alt="Spot legged robot inspecting parked cars on a university campus" loading="lazy">
+                                <a class="shot" href="https://www.youtube.com/watch?v=cG1AHuhSHNc" target="_blank" rel="noopener" aria-label="Watch the full video on YouTube: xFLIE">
+                                    <video data-autoplay src="images/video/cG1AHuhSHNc.mp4" poster="images/video/cG1AHuhSHNc.webp" muted loop playsinline preload="none"></video>
                                 </a>
-                                <figcaption>Scene-graph inspection with Spot · IROS 2025</figcaption>
+                                <figcaption>xFLIE inspection missions · T-FR 2026</figcaption>
                             </figure>
                         </div>
                         <div class="area-foot">
@@ -684,24 +676,22 @@
                         <p>Deciding where a ground robot can safely drive, from building corridors to off-road terrain and mine tunnels. Learned terrain segmentation is fused with surface geometry into real-time traversability maps for reactive navigation; newer work uses vision-language models and estimates how uncertain their terrain judgements are.</p>
                         <div class="area-media">
                             <figure>
-                                <button class="yt" type="button" data-yt="ZRf0krEkHZ0" aria-label="Play video: EAT subterranean experiments">
-                                    <img src="images/video/ZRf0krEkHZ0.webp" alt="" loading="lazy">
-                                    <span class="play"><i class="fas fa-play" aria-hidden="true"></i></span>
-                                </button>
+                                <a class="shot" href="https://www.youtube.com/watch?v=ZRf0krEkHZ0" target="_blank" rel="noopener" aria-label="Watch the full video on YouTube: EAT subterranean experiments">
+                                    <video data-autoplay src="images/video/ZRf0krEkHZ0.mp4" poster="images/video/ZRf0krEkHZ0.webp" muted loop playsinline preload="none"></video>
+                                </a>
                                 <figcaption>EAT in a mine tunnel · ESWA 2024</figcaption>
                             </figure>
                             <figure>
-                                <button class="yt" type="button" data-yt="jSMMqlYomTg" aria-label="Play video: EAT outdoor experiments">
-                                    <img src="images/video/jSMMqlYomTg.webp" alt="" loading="lazy">
-                                    <span class="play"><i class="fas fa-play" aria-hidden="true"></i></span>
-                                </button>
+                                <a class="shot" href="https://www.youtube.com/watch?v=jSMMqlYomTg" target="_blank" rel="noopener" aria-label="Watch the full video on YouTube: EAT outdoor experiments">
+                                    <video data-autoplay src="images/video/jSMMqlYomTg.mp4" poster="images/video/jSMMqlYomTg.webp" muted loop playsinline preload="none"></video>
+                                </a>
                                 <figcaption>EAT outdoors · ESWA 2024</figcaption>
                             </figure>
                             <figure>
-                                <a class="shot" href="images/papers/vlm-traversability.webp" target="_blank" rel="noopener">
-                                    <img src="images/papers/vlm-traversability.webp" alt="Forest and road scenes with the estimated traversability and its uncertainty overlaid" loading="lazy">
+                                <a class="shot" href="https://www.youtube.com/watch?v=fG6C-aUE5I8" target="_blank" rel="noopener" aria-label="Watch the full video on YouTube: TRACE">
+                                    <video data-autoplay src="images/video/fG6C-aUE5I8.mp4" poster="images/video/fG6C-aUE5I8.webp" muted loop playsinline preload="none"></video>
                                 </a>
-                                <figcaption>VLM traversability + uncertainty · IFAC 2026</figcaption>
+                                <figcaption>TRACE forest navigation · IFAC 2026</figcaption>
                             </figure>
                         </div>
                         <div class="area-foot">
@@ -717,10 +707,9 @@
                         <p>Graph-based exploration planners, terrain-aware ground–aerial navigation and compact map sharing for multi-robot teams in large, GPS-denied environments, plus earlier work on navigation and decision-making for autonomous ground vehicles.</p>
                         <div class="area-media">
                             <figure>
-                                <button class="yt" type="button" data-yt="f9BnK34XkuQ" aria-label="Play video: RecNet">
-                                    <img src="images/video/f9BnK34XkuQ.webp" alt="" loading="lazy">
-                                    <span class="play"><i class="fas fa-play" aria-hidden="true"></i></span>
-                                </button>
+                                <a class="shot" href="https://www.youtube.com/watch?v=f9BnK34XkuQ" target="_blank" rel="noopener" aria-label="Watch the full video on YouTube: RecNet">
+                                    <video data-autoplay src="images/video/f9BnK34XkuQ.mp4" poster="images/video/f9BnK34XkuQ.webp" muted loop playsinline preload="none"></video>
+                                </a>
                                 <figcaption>RecNet map sharing · ICRA 2024</figcaption>
                             </figure>
                             <figure>
@@ -739,6 +728,67 @@
                         <div class="area-foot">
                             <div class="chips" data-venues="navigation"></div>
                             <button class="link-btn" type="button" data-show="navigation">See papers →</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Ongoing work: no papers yet, so no venue chips or paper counts -->
+                <article class="card area">
+                    <div class="area-body">
+                        <h3>Humanoids</h3>
+                        <p>Ongoing work on manipulation for humanoid robots: learning where to grasp unfamiliar objects, adapted to whichever hand or gripper the robot carries.</p>
+                        <div class="area-media">
+                            <figure>
+                                <a class="shot" href="images/research/grasp-concept.webp" target="_blank" rel="noopener">
+                                    <img src="images/research/grasp-concept.webp" alt="Four end-effectors (parallel jaw, three-finger, multi-finger, suction) and the grasp affordance map each one gets on the same block" loading="lazy">
+                                </a>
+                                <figcaption>One model, four end-effectors</figcaption>
+                            </figure>
+                            <figure>
+                                <a class="shot" href="images/research/grasp-shoe.mp4" target="_blank" rel="noopener">
+                                    <video data-autoplay src="images/research/grasp-shoe.mp4" poster="images/research/grasp-shoe.webp" muted loop playsinline preload="none" aria-label="Real-world clip: affordance maps for four grippers on a shoe"></video>
+                                </a>
+                                <figcaption>Per-gripper affordances on a real shoe</figcaption>
+                            </figure>
+                            <figure>
+                                <a class="shot" href="images/research/grasp-qualitative.webp" target="_blank" rel="noopener">
+                                    <img src="images/research/grasp-qualitative.webp" alt="Hammer, drill, bottle, pan and teacup with predicted affordance maps for each gripper" loading="lazy">
+                                </a>
+                                <figcaption>Unseen everyday objects</figcaption>
+                            </figure>
+                        </div>
+                        <div class="area-foot">
+                            <div class="chips"><span class="chip">Ongoing</span></div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card area">
+                    <div class="area-body">
+                        <h3>Reinforcement Learning</h3>
+                        <p>Ongoing work on reinforcement learning for safe robot navigation: learned policies, trained in simulation, that keep robots clear of obstacles and of each other, and that carry over across different robot bodies.</p>
+                        <div class="area-media">
+                            <figure>
+                                <a class="shot" href="images/research/rl-crossing.mp4" target="_blank" rel="noopener">
+                                    <video data-autoplay src="images/research/rl-crossing.mp4" poster="images/research/rl-crossing.webp" muted loop playsinline preload="none" aria-label="One Spot crossing a room from one side to the other through six other Spots, each running the safety filter"></video>
+                                </a>
+                                <figcaption>Crossing through six other Spots</figcaption>
+                            </figure>
+                            <figure>
+                                <a class="shot" href="images/research/rl-maze.mp4" target="_blank" rel="noopener">
+                                    <video data-autoplay src="images/research/rl-maze.mp4" poster="images/research/rl-maze.webp" muted loop playsinline preload="none" aria-label="Several Spot robots driving through a maze, without and with the filter"></video>
+                                </a>
+                                <figcaption>Multi-robot maze</figcaption>
+                            </figure>
+                            <figure>
+                                <a class="shot" href="images/research/rl-spot-h1.mp4" target="_blank" rel="noopener">
+                                    <video data-autoplay src="images/research/rl-spot-h1.mp4" poster="images/research/rl-spot-h1.webp" muted loop playsinline preload="none" aria-label="The same filter running on Spot and on a Unitree H1 humanoid"></video>
+                                </a>
+                                <figcaption>Same network on Spot and Unitree H1</figcaption>
+                            </figure>
+                        </div>
+                        <div class="area-foot">
+                            <div class="chips"><span class="chip">Ongoing</span></div>
                         </div>
                     </div>
                 </article>
@@ -957,6 +1007,23 @@
                         </details>
                     </li>
 
+                    <li class="card pub" data-topic="traversability" data-first="true">
+                        <div class="pub-meta"><span class="venue">IFAC 2026</span><span class="topic">Traversability</span></div>
+                        <h3><a href="https://arxiv.org/abs/2610.30994" target="_blank" rel="noopener">TRACE: Traversability-aware Reactive Navigation via VLM-driven Adaptive Constraints Estimation<i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></h3>
+                        <p class="authors"><strong>M.A.V. Saucedo</strong>, M.E. Kunnath, E. Small, A. Patel, S. Kotpalliwar, C. Kanellakis, G. Nikolakopoulos</p>
+                        <details>
+                            <summary><i class="fas fa-chevron-right" aria-hidden="true"></i>Abstract &amp; video</summary>
+                            <div class="pub-body">
+                                <div class="pub-media">
+                                    <a class="shot" href="https://www.youtube.com/watch?v=fG6C-aUE5I8" target="_blank" rel="noopener" aria-label="Watch the full video on YouTube: TRACE">
+                                        <video data-autoplay src="images/video/fG6C-aUE5I8.mp4" poster="images/video/fG6C-aUE5I8.webp" muted loop playsinline preload="none"></video>
+                                    </a>
+                                </div>
+                                <p>This paper presents TRACE, a traversability-aware reactive navigation framework designed for the autonomous operation of ground robots in unstructured forest environments. Unlike traditional approaches, TRACE leverages VLM-based confidence maps from positive and negative natural-language prompt sets and combines them through evidential fusion to produce a dense traversability map that prioritizes the terrain based on signs of previously traversed paths. Traversability-annotated points are then extracted and used to derive the left and right boundaries of the traversable path via percentile binning followed by spline or regularized polynomial fitting. These boundaries are then incorporated as soft barrier constraints within an NMPC formulation, enabling safe and adaptive path following in complex natural environments. Rigorous experimental trials carried out in real-life forest environments demonstrate TRACE ability for smooth navigation in cluttered, deformable, and visually ambiguous terrains.</p>
+                            </div>
+                        </details>
+                    </li>
+
                     <li class="card pub" data-topic="traversability" data-first="false">
                         <div class="pub-meta"><span class="venue">IFAC 2026</span><span class="topic">Traversability</span></div>
                         <h3><a href="https://arxiv.org/abs/2609.08583" target="_blank" rel="noopener">Estimating Semantic Ambiguity via Gaussian Context Distributions for VLM-Driven Traversability Analysis<i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></h3>
@@ -982,10 +1049,9 @@
                             <summary><i class="fas fa-chevron-right" aria-hidden="true"></i>Abstract &amp; video</summary>
                             <div class="pub-body">
                                 <div class="pub-media">
-                                    <button class="yt" type="button" data-yt="aae73HyCE_A" aria-label="Play video: From Entities to Areas">
-                                        <img src="images/video/aae73HyCE_A.webp" alt="" loading="lazy">
-                                        <span class="play"><i class="fas fa-play" aria-hidden="true"></i></span>
-                                    </button>
+                                    <a class="shot" href="https://www.youtube.com/watch?v=aae73HyCE_A" target="_blank" rel="noopener" aria-label="Watch the full video on YouTube: From Entities to Areas">
+                                        <video data-autoplay src="images/video/aae73HyCE_A.mp4" poster="images/video/aae73HyCE_A.webp" muted loop playsinline preload="none"></video>
+                                    </a>
                                 </div>
                                 <p>3D scene graph (3DSG) generation is a rapidly evolving field that plays a significant role in robotic autonomy. Traditionally, the focus has been on indoor environments, where robots understand and navigate spaces by abstracting objects and geometric information in a structured graph format. Expanding upon this idea, this paper introduces a 3DSG construction architecture, which enables scene-agnostic abstraction of the environment, with the goal of facilitating the adoption of 3DSG for autonomous agents in both indoor and outdoor environments. We propose a novel approach for area delimitation in 3DSGs that leverages label propagation to cluster entities (i.e. objects of interest) into areas that are both semantically and topologically distinguishable within a scene. Towards this end, we establish label propagation for 3DSGs, by formulating a dynamic set of propagation factors that accommodate to the relevance of semantic information and their natural decay through the topological structure of the 3DSG. Additionally, to achieve scene-agnostic area delimitation, we introduce a single-step optimization process for the calculation of clutter-aware propagation factors based on the approximation of an optimal set of factors that maximize inter-area eccentricity while minimizing intra-area eccentricity. Finally, the proposed framework is extensively validated through simulations and real-world deployments using a Boston Dynamics Spot legged robot and a Clearpath Husky mobile robot. The experimental results showcase the scalability of the proposed framework to indoor and outdoor environments for real-time 3DSG construction.</p>
                             </div>
@@ -1001,10 +1067,9 @@
                             <summary><i class="fas fa-chevron-right" aria-hidden="true"></i>Abstract &amp; video</summary>
                             <div class="pub-body">
                                 <div class="pub-media">
-                                    <button class="yt" type="button" data-yt="cG1AHuhSHNc" aria-label="Play video: xFLIE">
-                                        <img src="images/video/cG1AHuhSHNc.webp" alt="" loading="lazy">
-                                        <span class="play"><i class="fas fa-play" aria-hidden="true"></i></span>
-                                    </button>
+                                    <a class="shot" href="https://www.youtube.com/watch?v=cG1AHuhSHNc" target="_blank" rel="noopener" aria-label="Watch the full video on YouTube: xFLIE">
+                                        <video data-autoplay src="images/video/cG1AHuhSHNc.mp4" poster="images/video/cG1AHuhSHNc.webp" muted loop playsinline preload="none"></video>
+                                    </a>
                                 </div>
                                 <p>We present a novel architecture aimed towards incremental construction and exploitation of a hierarchical 3D scene graph representation during semantic-aware inspection missions. Inspection planning, particularly of distributed targets in previously unseen environments, presents an opportunity to exploit the semantic structure of the scene during reasoning, navigation and scene understanding. Motivated by this, we propose the 3D Layered Semantic Graph (3DLSG), a hierarchical inspection scene graph constructed in an incremental manner and organized into abstraction layers that support planning demands in real-time. To address the task of semantic-aware inspection, a mission framework, termed as Enhanced First-Look Inspect Explore (xFLIE), that tightly couples the 3DLSG with an inspection planner is proposed. We assess the performance through simulations and experimental trials, evaluating target-selection, path-planning and semantic navigation tasks over the 3DLSG model. The scenarios presented are diverse, ranging from city-scale distributed to solitary infrastructure targets in simulated worlds and subsequent outdoor and subterranean environment deployments onboard a quadrupedal robot. The proposed method successfully demonstrates incremental construction and planning over the 3DLSG representation to meet the objectives of the missions. Furthermore, the framework demonstrates successful semantic navigation tasks over the structured interface at the end of the inspection missions. Finally, we report multiple orders of magnitude reduction in path-planning time compared to conventional volumetric-map-based methods over various environment scale, demonstrating the planning efficiency and scalability of the proposed approach.</p>
                             </div>
@@ -1062,10 +1127,9 @@
                             <summary><i class="fas fa-chevron-right" aria-hidden="true"></i>Abstract &amp; video</summary>
                             <div class="pub-body">
                                 <div class="pub-media">
-                                    <button class="yt" type="button" data-yt="f0tqtPVFZ2A" aria-label="Play video: Estimating Commonsense Scene Composition on Belief Scene Graphs">
-                                        <img src="images/video/f0tqtPVFZ2A.webp" alt="" loading="lazy">
-                                        <span class="play"><i class="fas fa-play" aria-hidden="true"></i></span>
-                                    </button>
+                                    <a class="shot" href="https://www.youtube.com/watch?v=f0tqtPVFZ2A" target="_blank" rel="noopener" aria-label="Watch the full video on YouTube: Estimating Commonsense Scene Composition on Belief Scene Graphs">
+                                        <video data-autoplay src="images/video/f0tqtPVFZ2A.mp4" poster="images/video/f0tqtPVFZ2A.webp" muted loop playsinline preload="none"></video>
+                                    </a>
                                 </div>
                                 <p>This work establishes the concept of commonsense scene composition, with a focus on extending Belief Scene Graphs by estimating the spatial distribution of unseen objects. Specifically, the commonsense scene composition capability refers to the understanding of the spatial relationships among related objects in the scene, which in this article is modeled as a joint probability distribution for all possible locations of the semantic object class. The proposed framework includes two variants of a Correlation Information (CECI) model for learning probability distributions: (i) a baseline approach based on a Graph Convolutional Network, and (ii) a neuro-symbolic extension that integrates a spatial ontology based on Large Language Models (LLMs). Furthermore, this article provides a detailed description of the dataset generation process for such tasks. Finally, the framework has been validated through multiple runs on simulated data, as well as in a real-world indoor environment, demonstrating its ability to spatially interpret scenes across different room types.</p>
                             </div>
@@ -1104,10 +1168,9 @@
                             <summary><i class="fas fa-chevron-right" aria-hidden="true"></i>Abstract &amp; video</summary>
                             <div class="pub-body">
                                 <div class="pub-media">
-                                    <button class="yt" type="button" data-yt="Zh13OObp15Q" aria-label="Play video: TFMarker">
+                                    <a class="shot" href="https://www.youtube.com/watch?v=Zh13OObp15Q" target="_blank" rel="noopener" aria-label="Watch the full video on YouTube: TFMarker">
                                         <img src="images/video/Zh13OObp15Q.webp" alt="" loading="lazy">
-                                        <span class="play"><i class="fas fa-play" aria-hidden="true"></i></span>
-                                    </button>
+                                    </a>
                                 </div>
                                 <p>Visual servoing plays a crucial role in robotics, spanning across a great spectrum of applications from autonomous cars to aerial manipulation. This article proposes TFMarker, a novel tangible fiducial pattern for enabling camera-assisted guided landing of UAVs by using the visual features from color markers as the main source of information. TFMarker is structured around a 4-point fiducial marker, allowing for accurate, precise, and consistent pose estimation in different environments and lighting conditions, while also offering resilience to motion blur. The presented detection framework is based on a three-step architecture, where the first step uses Gaussian and color filtering in addition to morphological operation in order to generate a robust detection of the markers. The second step uses the Gift Wrapping Algorithm, to organize the same-color markers based on their relative positioning with respect to the off-color marker. Finally, the Perspective-n-Point optimization problem is solved in order to extract the pose (i.e. position and orientation) of the proposed pattern with respect to the vision sensor. The efficacy of the proposed scheme has been extensively validated in indoor and SubT environments for the task of autonomous landing using a custom-made UAV. The experimental results showcase the performance of the proposed method, which presents a better detection rate in both environments while retaining similar accuracy and precision to the baseline approach.</p>
                             </div>
@@ -1123,10 +1186,9 @@
                             <summary><i class="fas fa-chevron-right" aria-hidden="true"></i>Abstract &amp; video</summary>
                             <div class="pub-body">
                                 <div class="pub-media">
-                                    <button class="yt" type="button" data-yt="BDCMVx2GiQE" aria-label="Play video: Leveraging Computation of Expectation Models for Commonsense Affordance Estimation on 3D Scene Graphs">
+                                    <a class="shot" href="https://www.youtube.com/watch?v=BDCMVx2GiQE" target="_blank" rel="noopener" aria-label="Watch the full video on YouTube: Leveraging Computation of Expectation Models for Commonsense Affordance Estimation on 3D Scene Graphs">
                                         <img src="images/video/BDCMVx2GiQE.webp" alt="" loading="lazy">
-                                        <span class="play"><i class="fas fa-play" aria-hidden="true"></i></span>
-                                    </button>
+                                    </a>
                                 </div>
                                 <p>This article studies the commonsense object affordance concept for enabling close-to-human task planning and task optimization of embodied robotic agents in urban environments. The focus of the object affordance is on reasoning how to effectively identify object&#x27;s inherent utility during the task execution, which in this work is enabled through the analysis of contextual relations of sparse information of 3D scene graphs. The proposed framework develops a Correlation Information (CECI) model to learn probability distributions using a Graph Convolutional Network, allowing to extract the commonsense affordance for individual members of a semantic class. The overall framework was experimentally validated in a real-world indoor environment, showcasing the ability of the method to level with human commonsense.</p>
                             </div>
@@ -1141,10 +1203,9 @@
                             <summary><i class="fas fa-chevron-right" aria-hidden="true"></i>Abstract &amp; video</summary>
                             <div class="pub-body">
                                 <div class="pub-media">
-                                    <button class="yt" type="button" data-yt="jSMMqlYomTg" aria-label="Play video: EAT">
-                                        <img src="images/video/jSMMqlYomTg.webp" alt="" loading="lazy">
-                                        <span class="play"><i class="fas fa-play" aria-hidden="true"></i></span>
-                                    </button>
+                                    <a class="shot" href="https://www.youtube.com/watch?v=jSMMqlYomTg" target="_blank" rel="noopener" aria-label="Watch the full video on YouTube: EAT">
+                                        <video data-autoplay src="images/video/jSMMqlYomTg.mp4" poster="images/video/jSMMqlYomTg.webp" muted loop playsinline preload="none"></video>
+                                    </a>
                                 </div>
                                 <p>This work presents EAT (Environment Agnostic Traversability for Reactive Navigation) a novel framework for traversability estimation in indoor, outdoor, subterranean (SubT) and other unstructured environments. The architecture provides updates on traversable regions online during the mission, adapts to varying environments, while being robust to noisy semantic image segmentation. The proposed framework considers terrain prioritization based on a novel decay exponential function to fuse the semantic information and geometric features extracted from RGB-D images to obtain the traversability of the scene. Moreover, EAT introduces an obstacle inflation mechanism on the traversability image, based on mean-window weighting module, allowing to adapt the proximity to untraversable regions. The overall architecture uses two LRASPP MobileNet V3 large Convolutional Neural Networks (CNN) for semantic segmentation over RGB images, where the first one classifies the terrain types and the second one classifies see-through obstacles in the scene. Additionally, the geometric features profile the underlying surface properties of the local scene, extracting normals from depth images. The proposed scheme was integrated with a control architecture in reactive navigation scenarios and was experimentally validated in indoor and outdoor environments as well as in subterranean environments with a Pioneer 3AT mobile robot.</p>
                             </div>
@@ -1178,10 +1239,9 @@
                             <summary><i class="fas fa-chevron-right" aria-hidden="true"></i>Abstract &amp; video</summary>
                             <div class="pub-body">
                                 <div class="pub-media">
-                                    <button class="yt" type="button" data-yt="hsGlSCa12iY" aria-label="Play video: Belief Scene Graphs">
-                                        <img src="images/video/hsGlSCa12iY.webp" alt="" loading="lazy">
-                                        <span class="play"><i class="fas fa-play" aria-hidden="true"></i></span>
-                                    </button>
+                                    <a class="shot" href="https://www.youtube.com/watch?v=hsGlSCa12iY" target="_blank" rel="noopener" aria-label="Watch the full video on YouTube: Belief Scene Graphs">
+                                        <video data-autoplay src="images/video/hsGlSCa12iY.mp4" poster="images/video/hsGlSCa12iY.webp" muted loop playsinline preload="none"></video>
+                                    </a>
                                 </div>
                                 <p>In this article, we propose the novel concept of Belief Scene Graphs, which are utility-driven extensions of partial 3D scene graphs, that enable efficient high-level task planning with partial information. We propose a graph-based learning methodology for the computation of belief (also referred to as expectation) on any given 3D scene graph, which is then used to strategically add new nodes (referred to as blind nodes) that are relevant to a robotic mission. We propose the method of Computation of Expectation based on Correlation Information (CECI), to reasonably approximate real Belief/Expectation, by learning histograms from available training data. A novel Graph Convolutional Neural Network (GCN) model is developed, to learn CECI from a repository of 3D scene graphs. As no database of 3D scene graphs exists for the training of the novel CECI model, we present a novel methodology for generating a 3D scene graph dataset based on semantically annotated real-life 3D spaces. The generated dataset is then utilized to train the proposed CECI model and for extensive validation of the proposed method. We establish the novel concept of Belief Scene Graphs (BSG), as a core component to integrate expectations into abstract representations. This new concept is an evolution of the classical 3D scene graph concept and aims to enable high-level reasoning for task planning and optimization of a variety of robotics missions. The efficacy of the overall framework has been evaluated in an object search scenario, and has also been tested in a real-life experiment to emulate human common sense of unseen-objects.</p>
                             </div>
@@ -1197,10 +1257,9 @@
                             <summary><i class="fas fa-chevron-right" aria-hidden="true"></i>Abstract &amp; video</summary>
                             <div class="pub-body">
                                 <div class="pub-media">
-                                    <button class="yt" type="button" data-yt="f9BnK34XkuQ" aria-label="Play video: RecNet">
-                                        <img src="images/video/f9BnK34XkuQ.webp" alt="" loading="lazy">
-                                        <span class="play"><i class="fas fa-play" aria-hidden="true"></i></span>
-                                    </button>
+                                    <a class="shot" href="https://www.youtube.com/watch?v=f9BnK34XkuQ" target="_blank" rel="noopener" aria-label="Watch the full video on YouTube: RecNet">
+                                        <video data-autoplay src="images/video/f9BnK34XkuQ.mp4" poster="images/video/f9BnK34XkuQ.webp" muted loop playsinline preload="none"></video>
+                                    </a>
                                 </div>
                                 <p>In the field of resource-constrained robots and the need for effective place recognition in multi-robotic systems, this article introduces RecNet, a novel approach that concurrently addresses both challenges. The core of RecNet&#x27;s methodology involves a transformative process: it projects 3D point clouds into range images, compresses them using an encoder-decoder framework, and subsequently reconstructs the range image, restoring the original point cloud. Additionally, RecNet utilizes the latent vector extracted from this process for efficient place recognition tasks. This approach not only achieves comparable place recognition results but also maintains a compact representation, suitable for sharing among robots to reconstruct their collective maps. The evaluation of RecNet encompasses an array of metrics, including place recognition performance, the structural similarity of the reconstructed point clouds, and the bandwidth transmission advantages, derived from sharing only the latent vectors. Our proposed approach is assessed using both a publicly available dataset and field experiments, confirming its efficacy and potential for real-world applications.</p>
                             </div>
@@ -1291,10 +1350,9 @@
                             <summary><i class="fas fa-chevron-right" aria-hidden="true"></i>Abstract &amp; video</summary>
                             <div class="pub-body">
                                 <div class="pub-media">
-                                    <button class="yt" type="button" data-yt="kIJ61VyIVTM" aria-label="Play video: Event Camera and LiDAR based Human Tracking for Adverse Lighting Conditions in Subterranean Environments">
+                                    <a class="shot" href="https://www.youtube.com/watch?v=kIJ61VyIVTM" target="_blank" rel="noopener" aria-label="Watch the full video on YouTube: Event Camera and LiDAR based Human Tracking for Adverse Lighting Conditions in Subterranean Environments">
                                         <img src="images/video/kIJ61VyIVTM.webp" alt="" loading="lazy">
-                                        <span class="play"><i class="fas fa-play" aria-hidden="true"></i></span>
-                                    </button>
+                                    </a>
                                 </div>
                                 <p>In this article, we propose a novel LiDAR and event camera fusion modality for subterranean (SubT) environments for fast and precise object and human detection in a wide variety of adverse lighting conditions, such as low or no light, high-contrast zones and in the presence of blinding light sources. In the proposed approach, information from the event camera and LiDAR are fused to localize a human or an object-of-interest in a robot&#x27;s local frame. The local detection is then transformed into the inertial frame and used to set references for a Nonlinear Model Predictive Controller (NMPC) for reactive tracking of humans or objects in SubT environments. The proposed novel fusion uses intensity filtering and K-means clustering on the LiDAR point cloud and frequency filtering and connectivity clustering on the events induced in an event camera by the returning LiDAR beams. The centroids of the clusters in the event camera and LiDAR streams are then paired to localize reflective markers present on safety vests and signs in SubT environments. The efficacy of the proposed scheme has been experimentally validated in a real SubT environment (a mine) with a Pioneer 3AT mobile robot. The experimental results show real-time performance for human detection and the NMPC-based controller allows for reactive tracking of a human or object of interest, even in complete darkness.</p>
                             </div>
@@ -1439,22 +1497,6 @@
         systemDark.addEventListener('change', syncToggleIcon);
         syncToggleIcon();
 
-        // ----- YouTube: swap the thumbnail for the real player only when clicked -----
-        document.querySelectorAll('button.yt').forEach(button => {
-            button.addEventListener('click', () => {
-                const iframe = document.createElement('iframe');
-                iframe.src = `https://www.youtube-nocookie.com/embed/${button.dataset.yt}?autoplay=1&rel=0`;
-                iframe.title = button.getAttribute('aria-label').replace('Play video: ', '');
-                iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-                iframe.allowFullscreen = true;
-
-                const player = document.createElement('div');
-                player.className = 'yt';
-                player.appendChild(iframe);
-                button.replaceWith(player);
-            }, { once: true });
-        });
-
         // ----- Publication filters -----
         // Each paper carries data-topic (space-separated keys) and data-first.
         const topicFilters = document.querySelectorAll('.filter[data-filter]');
@@ -1529,6 +1571,23 @@
         }, { rootMargin: '-40% 0px -55% 0px' });
         // Only sections with a menu link (Skills shares a row with About Me, so it has none)
         navLinks.forEach(a => observer.observe(document.querySelector(a.getAttribute('href'))));
+
+        // ----- Video clips: start looping the first time they come into view, then keep playing -----
+        const clipObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            const video = entry.target;
+            video.muted = true; // autoplay is only allowed for muted video
+            video.play().catch(() => {});
+            clipObserver.unobserve(video);
+        }), { threshold: 0.25 });
+        document.querySelectorAll('video[data-autoplay]').forEach(video => clipObserver.observe(video));
+
+        // Hover overlay pointing to the full video, on clips and on YouTube-linked stills alike
+        document.querySelectorAll('a[href*="youtube.com"], a:has(> video[data-autoplay])').forEach(link => {
+            const onYouTube = link.href.includes('youtube.com');
+            link.classList.add('clip');
+            link.insertAdjacentHTML('beforeend', `<span class="clip-hint" aria-hidden="true"><i class="${onYouTube ? 'fab fa-youtube' : 'fas fa-up-right-from-square'}"></i>${onYouTube ? 'Watch full video' : 'Open video'}</span>`);
+        });
 
         document.getElementById('year').textContent = new Date().getFullYear();
     </script>
